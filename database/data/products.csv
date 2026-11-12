@@ -1,0 +1,501 @@
+sku,name,brand,category,unit,price,photo_path,is_active
+MIE-0001,Indomie Mi Goreng Original 85 g,Indomie,Mi Instan,pcs,3600,,1
+MIE-0002,Indomie Mi Goreng Original 85 g (Dus isi 40),Indomie,Mi Instan,dus,138000,,1
+MIE-0003,Indomie Mi Goreng Rendang 91 g,Indomie,Mi Instan,pcs,3800,,1
+MIE-0004,Indomie Mi Goreng Rendang 91 g (Dus isi 40),Indomie,Mi Instan,dus,146000,,1
+MIE-0005,Indomie Mi Goreng Aceh 90 g,Indomie,Mi Instan,pcs,3800,,1
+MIE-0006,Indomie Mi Goreng Aceh 90 g (Dus isi 40),Indomie,Mi Instan,dus,146000,,1
+MIE-0007,Indomie Mi Goreng Cabe Ijo 85 g,Indomie,Mi Instan,pcs,3800,,1
+MIE-0008,Indomie Mi Goreng Cabe Ijo 85 g (Dus isi 40),Indomie,Mi Instan,dus,146000,,1
+MIE-0009,Indomie Mi Goreng Ayam Geprek 87 g,Indomie,Mi Instan,pcs,3800,,1
+MIE-0010,Indomie Mi Goreng Ayam Geprek 87 g (Dus isi 40),Indomie,Mi Instan,dus,146000,,1
+MIE-0011,Indomie Soto Mie 70 g,Indomie,Mi Instan,pcs,3300,,1
+MIE-0012,Indomie Soto Mie 70 g (Dus isi 40),Indomie,Mi Instan,dus,126500,,1
+MIE-0013,Indomie Ayam Bawang 69 g,Indomie,Mi Instan,pcs,3300,,1
+MIE-0015,Indomie Kari Ayam 72 g,Indomie,Mi Instan,pcs,3300,,1
+MIE-0016,Indomie Kari Ayam 72 g (Dus isi 40),Indomie,Mi Instan,dus,126500,,1
+MIE-0017,Indomie Ayam Spesial 68 g,Indomie,Mi Instan,pcs,3300,,1
+MIE-0018,Indomie Ayam Spesial 68 g (Dus isi 40),Indomie,Mi Instan,dus,126500,,1
+MIE-0019,Indomie Baso Sapi 70 g,Indomie,Mi Instan,pcs,3300,,1
+MIE-0020,Indomie Baso Sapi 70 g (Dus isi 40),Indomie,Mi Instan,dus,126500,,1
+MIE-0021,Mie Sedaap Goreng Original 90 g,Mie Sedaap,Mi Instan,pcs,3500,,1
+MIE-0022,Mie Sedaap Goreng Original 90 g (Dus isi 40),Mie Sedaap,Mi Instan,dus,134500,,1
+MIE-0023,Mie Sedaap Goreng Ayam Geprek 85 g,Mie Sedaap,Mi Instan,pcs,3800,,1
+MIE-0024,Mie Sedaap Goreng Ayam Geprek 85 g (Dus isi 40),Mie Sedaap,Mi Instan,dus,146000,,1
+MIE-0025,Mie Sedaap Soto 75 g,Mie Sedaap,Mi Instan,pcs,3200,,1
+MIE-0026,Mie Sedaap Soto 75 g (Dus isi 40),Mie Sedaap,Mi Instan,dus,123000,,1
+MIE-0027,Mie Sedaap Kari Spesial 77 g,Mie Sedaap,Mi Instan,pcs,3200,,1
+MIE-0028,Mie Sedaap Kari Spesial 77 g (Dus isi 40),Mie Sedaap,Mi Instan,dus,123000,,1
+MIE-0029,Mie Sedaap Ayam Bawang 67 g,Mie Sedaap,Mi Instan,pcs,3200,,1
+MIE-0030,Mie Sedaap Ayam Bawang 67 g (Dus isi 40),Mie Sedaap,Mi Instan,dus,123000,,1
+MIE-0031,Mie Sedaap Korean Spicy Chicken 87 g,Mie Sedaap,Mi Instan,pcs,3900,,1
+MIE-0032,Mie Sedaap Korean Spicy Chicken 87 g (Dus isi 40),Mie Sedaap,Mi Instan,dus,150000,,1
+MIE-0033,Mie Sedaap Cup Goreng 85 g,Mie Sedaap,Mi Instan,pcs,5800,,1
+MIE-0034,Mie Sedaap Cup Goreng 85 g (Dus isi 24),Mie Sedaap,Mi Instan,dus,133500,,1
+MIE-0035,Mie Sedaap Cup Soto 75 g,Mie Sedaap,Mi Instan,pcs,5500,,1
+MIE-0036,Mie Sedaap Cup Soto 75 g (Dus isi 24),Mie Sedaap,Mi Instan,dus,126500,,1
+MIE-0037,Sarimi Ayam Bawang 69 g,Sarimi,Mi Instan,pcs,2800,,1
+MIE-0038,Sarimi Ayam Bawang 69 g (Dus isi 36),Sarimi,Mi Instan,dus,97000,,1
+MIE-0039,Sarimi Soto Koya 68 g,Sarimi,Mi Instan,pcs,2800,,1
+MIE-0040,Sarimi Soto Koya 68 g (Dus isi 36),Sarimi,Mi Instan,dus,97000,,1
+MIE-0041,Sarimi Kari Ayam 69 g,Sarimi,Mi Instan,pcs,2800,,1
+MIE-0042,Sarimi Kari Ayam 69 g (Dus isi 36),Sarimi,Mi Instan,dus,97000,,1
+MIE-0043,Supermi Ayam Bawang 70 g,Supermi,Mi Instan,pcs,2700,,1
+MIE-0044,Supermi Ayam Bawang 70 g (Dus isi 40),Supermi,Mi Instan,dus,103500,,1
+MIE-0045,Supermi Soto 70 g,Supermi,Mi Instan,pcs,2700,,1
+MIE-0046,Supermi Soto 70 g (Dus isi 40),Supermi,Mi Instan,dus,103500,,1
+MIE-0047,Supermi Goreng Spesial 77 g,Supermi,Mi Instan,pcs,3000,,1
+MIE-0048,Supermi Goreng Spesial 77 g (Dus isi 40),Supermi,Mi Instan,dus,115000,,1
+MIE-0049,Pop Mie Ayam 75 g,Pop Mie,Mi Instan,pcs,6200,,1
+MIE-0050,Pop Mie Ayam 75 g (Dus isi 24),Pop Mie,Mi Instan,dus,143000,,1
+MIE-0051,Pop Mie Baso 75 g,Pop Mie,Mi Instan,pcs,6200,,1
+MIE-0052,Pop Mie Baso 75 g (Dus isi 24),Pop Mie,Mi Instan,dus,143000,,1
+MIE-0053,Pop Mie Soto Ayam 75 g,Pop Mie,Mi Instan,pcs,6200,,1
+MIE-0054,Pop Mie Soto Ayam 75 g (Dus isi 24),Pop Mie,Mi Instan,dus,143000,,1
+MIE-0055,Pop Mie Mi Goreng 85 g,Pop Mie,Mi Instan,pcs,6700,,1
+MIE-0056,Pop Mie Mi Goreng 85 g (Dus isi 24),Pop Mie,Mi Instan,dus,154500,,1
+MIE-0057,Pop Mie Kari Ayam 75 g,Pop Mie,Mi Instan,pcs,6200,,1
+MIE-0059,Pop Mie Pedas Ayam 75 g,Pop Mie,Mi Instan,pcs,6400,,1
+MIE-0060,Pop Mie Pedas Ayam 75 g (Dus isi 24),Pop Mie,Mi Instan,dus,147500,,1
+MNM-0001,Sosro Teh Botol Original 450 ml,Sosro,Minuman,pcs,5000,,1
+MNM-0002,Sosro Teh Botol Original 450 ml (Dus isi 24),Sosro,Minuman,dus,115000,,1
+MNM-0003,Sosro Teh Botol Less Sugar 450 ml,Sosro,Minuman,pcs,5000,,1
+MNM-0004,Sosro Teh Botol Less Sugar 450 ml (Dus isi 24),Sosro,Minuman,dus,115000,,1
+MNM-0005,Sosro Fruit Tea Apel 350 ml,Sosro,Minuman,pcs,5000,,1
+MNM-0006,Sosro Fruit Tea Apel 350 ml (Dus isi 24),Sosro,Minuman,dus,115000,,1
+MNM-0007,Sosro Fruit Tea Blackcurrant 350 ml,Sosro,Minuman,pcs,5000,,1
+MNM-0008,Sosro Fruit Tea Blackcurrant 350 ml (Dus isi 24),Sosro,Minuman,dus,115000,,1
+MNM-0009,Teh Pucuk Harum Original 350 ml,Teh Pucuk Harum,Minuman,pcs,3500,,1
+MNM-0010,Teh Pucuk Harum Original 350 ml (Dus isi 24),Teh Pucuk Harum,Minuman,dus,80500,,1
+MNM-0011,Teh Pucuk Harum Less Sugar 350 ml,Teh Pucuk Harum,Minuman,pcs,3500,,1
+MNM-0013,Teh Gelas Original 170 ml,Teh Gelas,Minuman,pcs,2000,,1
+MNM-0014,Teh Gelas Original 170 ml (Dus isi 48),Teh Gelas,Minuman,dus,92000,,1
+MNM-0015,Aqua Air Mineral 330 ml,Aqua,Minuman,pcs,2500,,1
+MNM-0016,Aqua Air Mineral 330 ml (Dus isi 24),Aqua,Minuman,dus,57500,,1
+MNM-0017,Aqua Air Mineral 600 ml,Aqua,Minuman,pcs,3500,,1
+MNM-0018,Aqua Air Mineral 600 ml (Dus isi 24),Aqua,Minuman,dus,80500,,1
+MNM-0019,Aqua Air Mineral 1500 ml,Aqua,Minuman,pcs,6500,,1
+MNM-0020,Aqua Air Mineral 1500 ml (Dus isi 12),Aqua,Minuman,dus,75000,,1
+MNM-0021,Le Minerale Air Mineral 600 ml,Le Minerale,Minuman,pcs,3300,,1
+MNM-0022,Le Minerale Air Mineral 600 ml (Dus isi 24),Le Minerale,Minuman,dus,76000,,1
+MNM-0023,Le Minerale Air Mineral 1500 ml,Le Minerale,Minuman,pcs,6000,,1
+MNM-0024,Le Minerale Air Mineral 1500 ml (Dus isi 12),Le Minerale,Minuman,dus,69000,,1
+MNM-0025,Pocari Sweat Botol 350 ml,Pocari Sweat,Minuman,pcs,6500,,1
+MNM-0026,Pocari Sweat Botol 350 ml (Dus isi 24),Pocari Sweat,Minuman,dus,150000,,1
+MNM-0027,Pocari Sweat Botol 500 ml,Pocari Sweat,Minuman,pcs,8500,,1
+MNM-0028,Pocari Sweat Botol 500 ml (Dus isi 24),Pocari Sweat,Minuman,dus,196000,,1
+MNM-0029,Mizone Lemon 500 ml,Mizone,Minuman,pcs,5500,,1
+MNM-0030,Mizone Lemon 500 ml (Dus isi 12),Mizone,Minuman,dus,63500,,1
+MNM-0031,Mizone Orange 500 ml,Mizone,Minuman,pcs,5500,,1
+MNM-0032,Mizone Orange 500 ml (Dus isi 12),Mizone,Minuman,dus,63500,,1
+MNM-0033,Mizone Lychee 500 ml,Mizone,Minuman,pcs,5500,,1
+MNM-0034,Mizone Lychee 500 ml (Dus isi 12),Mizone,Minuman,dus,63500,,1
+MNM-0035,Coca-Cola Original 390 ml,Coca-Cola,Minuman,pcs,5000,,1
+MNM-0036,Coca-Cola Original 390 ml (Dus isi 24),Coca-Cola,Minuman,dus,115000,,1
+MNM-0037,Coca-Cola Zero 390 ml,Coca-Cola,Minuman,pcs,5000,,1
+MNM-0038,Coca-Cola Zero 390 ml (Dus isi 24),Coca-Cola,Minuman,dus,115000,,1
+MNM-0039,Coca-Cola Original 1500 ml,Coca-Cola,Minuman,pcs,13500,,1
+MNM-0040,Coca-Cola Original 1500 ml (Dus isi 12),Coca-Cola,Minuman,dus,155500,,1
+MNM-0041,Sprite Lemon Lime 390 ml,Sprite,Minuman,pcs,5000,,1
+MNM-0042,Sprite Lemon Lime 390 ml (Dus isi 24),Sprite,Minuman,dus,115000,,1
+MNM-0043,Fanta Strawberry 390 ml,Fanta,Minuman,pcs,5000,,1
+MNM-0044,Fanta Strawberry 390 ml (Dus isi 24),Fanta,Minuman,dus,115000,,1
+MNM-0045,Floridina Orange 350 ml,Floridina,Minuman,pcs,3500,,1
+MNM-0046,Floridina Orange 350 ml (Dus isi 24),Floridina,Minuman,dus,80500,,1
+MNM-0047,Floridina Mango 350 ml,Floridina,Minuman,pcs,3500,,1
+MNM-0048,Floridina Mango 350 ml (Dus isi 24),Floridina,Minuman,dus,80500,,1
+MNM-0049,Larutan Cap Kaki Tiga Original 500 ml,Larutan Cap Kaki Tiga,Minuman,pcs,7000,,1
+MNM-0050,Larutan Cap Kaki Tiga Original 500 ml (Dus isi 24),Larutan Cap Kaki Tiga,Minuman,dus,161500,,1
+MNM-0051,Larutan Cap Kaki Tiga Apel 500 ml,Larutan Cap Kaki Tiga,Minuman,pcs,7000,,1
+MNM-0052,Larutan Cap Kaki Tiga Apel 500 ml (Dus isi 24),Larutan Cap Kaki Tiga,Minuman,dus,161500,,1
+MNM-0053,Nutrisari Jeruk Peras isi 10 sachet,Nutrisari,Minuman,pak,9500,,1
+MNM-0054,Nutrisari Jeruk Peras isi 10 sachet (Dus isi 12),Nutrisari,Minuman,dus,109500,,1
+MNM-0055,Nutrisari Jeruk Nipis isi 10 sachet,Nutrisari,Minuman,pak,9500,,1
+MNM-0057,Nutrisari Mangga isi 10 sachet,Nutrisari,Minuman,pak,9500,,1
+MNM-0058,Nutrisari Mangga isi 10 sachet (Dus isi 12),Nutrisari,Minuman,dus,109500,,1
+MNM-0059,Marjan Sirup Cocopandan 460 ml,Marjan,Minuman,pcs,15000,,1
+MNM-0060,Marjan Sirup Cocopandan 460 ml (Dus isi 12),Marjan,Minuman,dus,173000,,1
+MNM-0061,Marjan Sirup Melon 460 ml,Marjan,Minuman,pcs,15000,,1
+MNM-0062,Marjan Sirup Melon 460 ml (Dus isi 12),Marjan,Minuman,dus,173000,,1
+MNM-0063,Krating Daeng Energy Drink 150 ml,Krating Daeng,Minuman,pcs,6500,,1
+MNM-0064,Krating Daeng Energy Drink 150 ml (Dus isi 24),Krating Daeng,Minuman,dus,150000,,1
+SUS-0001,Ultra Milk Full Cream 250 ml,Ultra Milk,Susu & Olahan,pcs,5500,,1
+SUS-0003,Ultra Milk Coklat 250 ml,Ultra Milk,Susu & Olahan,pcs,5500,,1
+SUS-0004,Ultra Milk Coklat 250 ml (Dus isi 24),Ultra Milk,Susu & Olahan,dus,126500,,1
+SUS-0005,Ultra Milk Stroberi 250 ml,Ultra Milk,Susu & Olahan,pcs,5500,,1
+SUS-0006,Ultra Milk Stroberi 250 ml (Dus isi 24),Ultra Milk,Susu & Olahan,dus,126500,,1
+SUS-0007,Ultra Milk Low Fat 250 ml,Ultra Milk,Susu & Olahan,pcs,5500,,1
+SUS-0008,Ultra Milk Low Fat 250 ml (Dus isi 24),Ultra Milk,Susu & Olahan,dus,126500,,1
+SUS-0009,Ultra Milk Full Cream 1 L,Ultra Milk,Susu & Olahan,pcs,19500,,1
+SUS-0010,Ultra Milk Full Cream 1 L (Dus isi 12),Ultra Milk,Susu & Olahan,dus,224500,,1
+SUS-0011,Ultra Milk Coklat 1 L,Ultra Milk,Susu & Olahan,pcs,19500,,1
+SUS-0012,Ultra Milk Coklat 1 L (Dus isi 12),Ultra Milk,Susu & Olahan,dus,224500,,1
+SUS-0013,Indomilk UHT Full Cream 190 ml,Indomilk,Susu & Olahan,pcs,4200,,1
+SUS-0014,Indomilk UHT Full Cream 190 ml (Dus isi 24),Indomilk,Susu & Olahan,dus,97000,,1
+SUS-0015,Indomilk UHT Coklat 190 ml,Indomilk,Susu & Olahan,pcs,4200,,1
+SUS-0016,Indomilk UHT Coklat 190 ml (Dus isi 24),Indomilk,Susu & Olahan,dus,97000,,1
+SUS-0017,Indomilk UHT Stroberi 190 ml,Indomilk,Susu & Olahan,pcs,4200,,1
+SUS-0019,Indomilk Susu Kental Manis Putih 370 g,Indomilk,Susu & Olahan,pcs,12500,,1
+SUS-0020,Indomilk Susu Kental Manis Putih 370 g (Dus isi 48),Indomilk,Susu & Olahan,dus,576000,,1
+SUS-0021,Indomilk Susu Kental Manis Coklat 370 g,Indomilk,Susu & Olahan,pcs,12500,,1
+SUS-0022,Indomilk Susu Kental Manis Coklat 370 g (Dus isi 48),Indomilk,Susu & Olahan,dus,576000,,1
+SUS-0023,Frisian Flag Susu Kental Manis Putih 370 g,Frisian Flag,Susu & Olahan,pcs,13000,,1
+SUS-0024,Frisian Flag Susu Kental Manis Putih 370 g (Dus isi 48),Frisian Flag,Susu & Olahan,dus,599000,,1
+SUS-0025,Frisian Flag Susu Kental Manis Coklat 370 g,Frisian Flag,Susu & Olahan,pcs,13000,,1
+SUS-0026,Frisian Flag Susu Kental Manis Coklat 370 g (Dus isi 48),Frisian Flag,Susu & Olahan,dus,599000,,1
+SUS-0027,Bear Brand Susu Steril 189 ml,Bear Brand,Susu & Olahan,pcs,11500,,1
+SUS-0028,Bear Brand Susu Steril 189 ml (Dus isi 24),Bear Brand,Susu & Olahan,dus,265000,,1
+SUS-0029,Dancow Instant Full Cream 400 g,Dancow,Susu & Olahan,pcs,46000,,1
+SUS-0030,Dancow Instant Full Cream 400 g (Dus isi 12),Dancow,Susu & Olahan,dus,530000,,1
+SUS-0031,Dancow Coklat 400 g,Dancow,Susu & Olahan,pcs,46000,,1
+SUS-0032,Dancow Coklat 400 g (Dus isi 12),Dancow,Susu & Olahan,dus,530000,,1
+SUS-0033,Milo Sachet 3in1 isi 10,Milo,Susu & Olahan,pak,14500,,1
+SUS-0034,Milo Sachet 3in1 isi 10 (Dus isi 12),Milo,Susu & Olahan,dus,167000,,1
+SUS-0035,Milo Kaleng 400 g,Milo,Susu & Olahan,pcs,46500,,1
+SUS-0036,Milo Kaleng 400 g (Dus isi 12),Milo,Susu & Olahan,dus,535500,,1
+SUS-0037,Energen Coklat isi 10 sachet,Energen,Susu & Olahan,pak,13500,,1
+SUS-0038,Energen Coklat isi 10 sachet (Dus isi 12),Energen,Susu & Olahan,dus,155500,,1
+SUS-0039,Energen Vanilla isi 10 sachet,Energen,Susu & Olahan,pak,13500,,1
+SUS-0040,Energen Vanilla isi 10 sachet (Dus isi 12),Energen,Susu & Olahan,dus,155500,,1
+SUS-0041,Energen Kacang Hijau isi 10 sachet,Energen,Susu & Olahan,pak,13500,,1
+SUS-0042,Energen Kacang Hijau isi 10 sachet (Dus isi 12),Energen,Susu & Olahan,dus,155500,,1
+SUS-0043,Greenfields Full Cream 1 L,Greenfields,Susu & Olahan,pcs,22000,,1
+SUS-0044,Greenfields Full Cream 1 L (Dus isi 12),Greenfields,Susu & Olahan,dus,253500,,1
+SUS-0045,Greenfields Coklat 1 L,Greenfields,Susu & Olahan,pcs,22000,,1
+SUS-0046,Greenfields Coklat 1 L (Dus isi 12),Greenfields,Susu & Olahan,dus,253500,,1
+SUS-0047,Kraft Keju Cheddar 165 g,Kraft,Susu & Olahan,pcs,20500,,1
+SUS-0048,Kraft Keju Cheddar 165 g (Dus isi 24),Kraft,Susu & Olahan,dus,472500,,1
+MYK-0001,Bimoli Pouch 1 L,Bimoli,Minyak & Margarin,pcs,18500,,1
+MYK-0002,Bimoli Pouch 1 L (Dus isi 12),Bimoli,Minyak & Margarin,dus,213000,,1
+MYK-0003,Bimoli Pouch 2 L,Bimoli,Minyak & Margarin,pcs,36000,,1
+MYK-0004,Bimoli Pouch 2 L (Dus isi 6),Bimoli,Minyak & Margarin,dus,207500,,1
+MYK-0005,Bimoli Botol 2 L,Bimoli,Minyak & Margarin,pcs,37500,,1
+MYK-0006,Bimoli Botol 2 L (Dus isi 6),Bimoli,Minyak & Margarin,dus,216000,,1
+MYK-0007,Filma Pouch 1 L,Filma,Minyak & Margarin,pcs,18000,,1
+MYK-0008,Filma Pouch 1 L (Dus isi 12),Filma,Minyak & Margarin,dus,207500,,1
+MYK-0009,Filma Pouch 2 L,Filma,Minyak & Margarin,pcs,35500,,1
+MYK-0010,Filma Pouch 2 L (Dus isi 6),Filma,Minyak & Margarin,dus,204500,,1
+MYK-0011,Sania Pouch 1 L,Sania,Minyak & Margarin,pcs,18000,,1
+MYK-0012,Sania Pouch 1 L (Dus isi 12),Sania,Minyak & Margarin,dus,207500,,1
+MYK-0013,Sania Pouch 2 L,Sania,Minyak & Margarin,pcs,35500,,1
+MYK-0014,Sania Pouch 2 L (Dus isi 6),Sania,Minyak & Margarin,dus,204500,,1
+MYK-0015,Fortune Pouch 1 L,Fortune,Minyak & Margarin,pcs,18000,,1
+MYK-0016,Fortune Pouch 1 L (Dus isi 12),Fortune,Minyak & Margarin,dus,207500,,1
+MYK-0017,Fortune Pouch 2 L,Fortune,Minyak & Margarin,pcs,35500,,1
+MYK-0018,Fortune Pouch 2 L (Dus isi 6),Fortune,Minyak & Margarin,dus,204500,,1
+MYK-0019,Tropical Pouch 1 L,Tropical,Minyak & Margarin,pcs,18500,,1
+MYK-0020,Tropical Pouch 1 L (Dus isi 12),Tropical,Minyak & Margarin,dus,213000,,1
+MYK-0021,Tropical Pouch 2 L,Tropical,Minyak & Margarin,pcs,36500,,1
+MYK-0022,Tropical Pouch 2 L (Dus isi 6),Tropical,Minyak & Margarin,dus,210000,,1
+MYK-0023,Tropical Botol 2 L,Tropical,Minyak & Margarin,pcs,38000,,1
+MYK-0024,Tropical Botol 2 L (Dus isi 6),Tropical,Minyak & Margarin,dus,219000,,1
+MYK-0025,Blue Band Margarin Serbaguna 200 g,Blue Band,Minyak & Margarin,pcs,9500,,1
+MYK-0026,Blue Band Margarin Serbaguna 200 g (Dus isi 24),Blue Band,Minyak & Margarin,dus,219000,,1
+MYK-0027,Blue Band Margarin Cake and Cookies 200 g,Blue Band,Minyak & Margarin,pcs,10500,,1
+MYK-0028,Blue Band Margarin Cake and Cookies 200 g (Dus isi 24),Blue Band,Minyak & Margarin,dus,242000,,1
+MYK-0029,Blue Band Margarin Serbaguna 1 kg,Blue Band,Minyak & Margarin,pcs,42000,,1
+MYK-0030,Blue Band Margarin Serbaguna 1 kg (Dus isi 12),Blue Band,Minyak & Margarin,dus,484000,,1
+MYK-0031,Palmia Margarin 200 g,Palmia,Minyak & Margarin,pcs,8500,,1
+MYK-0032,Palmia Margarin 200 g (Dus isi 24),Palmia,Minyak & Margarin,dus,196000,,1
+BRS-0001,Topi Koki Beras Premium 5 kg,Topi Koki,Beras & Tepung,pcs,72000,,1
+BRS-0002,Rose Brand Beras Premium 5 kg,Rose Brand,Beras & Tepung,pcs,74000,,1
+BRS-0003,Sania Beras Premium 5 kg,Sania,Beras & Tepung,pcs,73500,,1
+BRS-0004,Rose Brand Beras Premium 10 kg,Rose Brand,Beras & Tepung,pcs,141000,,1
+BRS-0005,Segitiga Biru Tepung Terigu Protein Sedang 1 kg,Segitiga Biru,Beras & Tepung,pcs,13000,,1
+BRS-0006,Segitiga Biru Tepung Terigu Protein Sedang 1 kg (Dus isi 12),Segitiga Biru,Beras & Tepung,dus,150000,,1
+BRS-0007,Cakra Kembar Tepung Terigu Protein Tinggi 1 kg,Cakra Kembar,Beras & Tepung,pcs,14500,,1
+BRS-0008,Cakra Kembar Tepung Terigu Protein Tinggi 1 kg (Dus isi 12),Cakra Kembar,Beras & Tepung,dus,167000,,1
+BRS-0009,Kunci Biru Tepung Terigu Protein Rendah 1 kg,Kunci Biru,Beras & Tepung,pcs,12500,,1
+BRS-0010,Kunci Biru Tepung Terigu Protein Rendah 1 kg (Dus isi 12),Kunci Biru,Beras & Tepung,dus,144000,,1
+BRS-0011,Rose Brand Tepung Beras 500 g,Rose Brand,Beras & Tepung,pcs,8500,,1
+BRS-0012,Rose Brand Tepung Beras 500 g (Dus isi 20),Rose Brand,Beras & Tepung,dus,163000,,1
+BRS-0013,Rose Brand Tepung Tapioka 500 g,Rose Brand,Beras & Tepung,pcs,7500,,1
+BRS-0014,Rose Brand Tepung Tapioka 500 g (Dus isi 20),Rose Brand,Beras & Tepung,dus,144000,,1
+BRS-0015,Honig Maizena 150 g,Honig,Beras & Tepung,pcs,6500,,1
+BRS-0016,Honig Maizena 150 g (Dus isi 24),Honig,Beras & Tepung,dus,150000,,1
+BRS-0017,Sasa Tepung Bumbu Serbaguna 225 g,Sasa,Beras & Tepung,pcs,8500,,1
+BRS-0018,Sasa Tepung Bumbu Serbaguna 225 g (Dus isi 24),Sasa,Beras & Tepung,dus,196000,,1
+BRS-0019,Kobe Tepung Bumbu Ayam Goreng 200 g,Kobe,Beras & Tepung,pcs,8000,,1
+BRS-0020,Kobe Tepung Bumbu Ayam Goreng 200 g (Dus isi 24),Kobe,Beras & Tepung,dus,184500,,1
+GUL-0001,Gulaku Gula Pasir Premium 1 kg,Gulaku,Gula & Pemanis,pcs,17500,,1
+GUL-0002,Gulaku Gula Pasir Premium 1 kg (Dus isi 20),Gulaku,Gula & Pemanis,dus,336000,,1
+GUL-0003,Gulaku Gula Pasir Tebu 500 g,Gulaku,Gula & Pemanis,pcs,9500,,1
+GUL-0004,Gulaku Gula Pasir Tebu 500 g (Dus isi 20),Gulaku,Gula & Pemanis,dus,182500,,1
+GUL-0005,Rose Brand Gula Pasir 1 kg,Rose Brand,Gula & Pemanis,pcs,18000,,1
+GUL-0006,Rose Brand Gula Pasir 1 kg (Dus isi 20),Rose Brand,Gula & Pemanis,dus,345500,,1
+GUL-0007,Tropicana Slim Sweetener isi 50 sachet,Tropicana Slim,Gula & Pemanis,pak,34000,,1
+GUL-0008,Tropicana Slim Sweetener isi 50 sachet (Dus isi 12),Tropicana Slim,Gula & Pemanis,dus,391500,,1
+GUL-0009,Madu TJ Madu Murni 150 g,Madu TJ,Gula & Pemanis,pcs,27000,,1
+GUL-0010,Madu TJ Madu Murni 150 g (Dus isi 24),Madu TJ,Gula & Pemanis,dus,622000,,1
+GUL-0011,Madu TJ Madu Murni 650 g,Madu TJ,Gula & Pemanis,pcs,78000,,1
+GUL-0012,Madu TJ Madu Murni 650 g (Dus isi 12),Madu TJ,Gula & Pemanis,dus,898500,,1
+BMB-0001,Royco Penyedap Rasa Ayam 100 g,Royco,Bumbu & Penyedap,pcs,5500,,1
+BMB-0002,Royco Penyedap Rasa Ayam 100 g (Dus isi 48),Royco,Bumbu & Penyedap,dus,253500,,1
+BMB-0003,Royco Penyedap Rasa Sapi 100 g,Royco,Bumbu & Penyedap,pcs,5500,,1
+BMB-0004,Royco Penyedap Rasa Sapi 100 g (Dus isi 48),Royco,Bumbu & Penyedap,dus,253500,,1
+BMB-0005,Royco Penyedap Rasa Ayam 230 g,Royco,Bumbu & Penyedap,pcs,11500,,1
+BMB-0006,Royco Penyedap Rasa Ayam 230 g (Dus isi 24),Royco,Bumbu & Penyedap,dus,265000,,1
+BMB-0007,Masako Penyedap Rasa Ayam 100 g,Masako,Bumbu & Penyedap,pcs,5000,,1
+BMB-0008,Masako Penyedap Rasa Ayam 100 g (Dus isi 48),Masako,Bumbu & Penyedap,dus,230500,,1
+BMB-0009,Masako Penyedap Rasa Sapi 100 g,Masako,Bumbu & Penyedap,pcs,5000,,1
+BMB-0010,Masako Penyedap Rasa Sapi 100 g (Dus isi 48),Masako,Bumbu & Penyedap,dus,230500,,1
+BMB-0011,Masako Penyedap Rasa Ayam 250 g,Masako,Bumbu & Penyedap,pcs,12000,,1
+BMB-0012,Masako Penyedap Rasa Ayam 250 g (Dus isi 24),Masako,Bumbu & Penyedap,dus,276500,,1
+BMB-0013,Ajinomoto Penyedap Rasa 100 g,Ajinomoto,Bumbu & Penyedap,pcs,7500,,1
+BMB-0014,Ajinomoto Penyedap Rasa 100 g (Dus isi 40),Ajinomoto,Bumbu & Penyedap,dus,288000,,1
+BMB-0015,Ajinomoto Penyedap Rasa 250 g,Ajinomoto,Bumbu & Penyedap,pcs,16500,,1
+BMB-0016,Ajinomoto Penyedap Rasa 250 g (Dus isi 24),Ajinomoto,Bumbu & Penyedap,dus,380000,,1
+BMB-0017,Sasa Penyedap Rasa 100 g,Sasa,Bumbu & Penyedap,pcs,5200,,1
+BMB-0018,Sasa Penyedap Rasa 100 g (Dus isi 48),Sasa,Bumbu & Penyedap,dus,239500,,1
+BMB-0019,Bango Kecap Manis Pouch 275 ml,Bango,Bumbu & Penyedap,pcs,11500,,1
+BMB-0020,Bango Kecap Manis Pouch 275 ml (Dus isi 24),Bango,Bumbu & Penyedap,dus,265000,,1
+BMB-0021,Bango Kecap Manis Pouch 520 ml,Bango,Bumbu & Penyedap,pcs,20500,,1
+BMB-0022,Bango Kecap Manis Pouch 520 ml (Dus isi 12),Bango,Bumbu & Penyedap,dus,236000,,1
+BMB-0023,Bango Kecap Manis Botol 600 ml,Bango,Bumbu & Penyedap,pcs,28000,,1
+BMB-0024,Bango Kecap Manis Botol 600 ml (Dus isi 12),Bango,Bumbu & Penyedap,dus,322500,,1
+BMB-0025,ABC Kecap Manis Pouch 275 ml,ABC,Bumbu & Penyedap,pcs,10500,,1
+BMB-0026,ABC Kecap Manis Pouch 275 ml (Dus isi 24),ABC,Bumbu & Penyedap,dus,242000,,1
+BMB-0027,ABC Kecap Manis Botol 600 ml,ABC,Bumbu & Penyedap,pcs,24500,,1
+BMB-0028,ABC Kecap Manis Botol 600 ml (Dus isi 12),ABC,Bumbu & Penyedap,dus,282000,,1
+BMB-0029,ABC Saus Sambal Botol 335 ml,ABC,Bumbu & Penyedap,pcs,14500,,1
+BMB-0030,ABC Saus Sambal Botol 335 ml (Dus isi 24),ABC,Bumbu & Penyedap,dus,334000,,1
+BMB-0031,ABC Saus Sambal Pouch 275 ml,ABC,Bumbu & Penyedap,pcs,10500,,1
+BMB-0032,ABC Saus Sambal Pouch 275 ml (Dus isi 24),ABC,Bumbu & Penyedap,dus,242000,,1
+BMB-0033,ABC Saus Tomat Botol 335 ml,ABC,Bumbu & Penyedap,pcs,13500,,1
+BMB-0034,ABC Saus Tomat Botol 335 ml (Dus isi 24),ABC,Bumbu & Penyedap,dus,311000,,1
+BMB-0035,Indofood Sambal Asli 335 ml,Indofood,Bumbu & Penyedap,pcs,13500,,1
+BMB-0036,Indofood Sambal Asli 335 ml (Dus isi 24),Indofood,Bumbu & Penyedap,dus,311000,,1
+BMB-0037,Indofood Sambal Pedas 335 ml,Indofood,Bumbu & Penyedap,pcs,13500,,1
+BMB-0038,Indofood Sambal Pedas 335 ml (Dus isi 24),Indofood,Bumbu & Penyedap,dus,311000,,1
+BMB-0039,Del Monte Saus Sambal 340 g,Del Monte,Bumbu & Penyedap,pcs,14500,,1
+BMB-0040,Del Monte Saus Sambal 340 g (Dus isi 24),Del Monte,Bumbu & Penyedap,dus,334000,,1
+BMB-0041,Refina Garam Dapur 500 g,Refina,Bumbu & Penyedap,pcs,4000,,1
+BMB-0042,Refina Garam Dapur 500 g (Dus isi 40),Refina,Bumbu & Penyedap,dus,153500,,1
+BMB-0043,Cap Kapal Garam Meja 250 g,Cap Kapal,Bumbu & Penyedap,pcs,3500,,1
+BMB-0044,Cap Kapal Garam Meja 250 g (Dus isi 48),Cap Kapal,Bumbu & Penyedap,dus,161500,,1
+BMB-0045,Koepoe-Koepoe Merica Bubuk 50 g,Koepoe-Koepoe,Bumbu & Penyedap,pcs,9500,,1
+BMB-0046,Koepoe-Koepoe Merica Bubuk 50 g (Dus isi 24),Koepoe-Koepoe,Bumbu & Penyedap,dus,219000,,1
+BMB-0047,Sajiku Bumbu Nasi Goreng 20 g,Sajiku,Bumbu & Penyedap,pcs,3500,,1
+BMB-0048,Sajiku Bumbu Nasi Goreng 20 g (Dus isi 72),Sajiku,Bumbu & Penyedap,dus,242000,,1
+BMB-0049,Sajiku Bumbu Ayam Goreng 20 g,Sajiku,Bumbu & Penyedap,pcs,3500,,1
+BMB-0050,Sajiku Bumbu Ayam Goreng 20 g (Dus isi 72),Sajiku,Bumbu & Penyedap,dus,242000,,1
+BMB-0051,Sajiku Bumbu Soto Ayam 20 g,Sajiku,Bumbu & Penyedap,pcs,3500,,1
+BMB-0052,Sajiku Bumbu Soto Ayam 20 g (Dus isi 72),Sajiku,Bumbu & Penyedap,dus,242000,,1
+BMB-0053,Sajiku Bumbu Rendang 20 g,Sajiku,Bumbu & Penyedap,pcs,4500,,1
+BMB-0054,Sajiku Bumbu Rendang 20 g (Dus isi 72),Sajiku,Bumbu & Penyedap,dus,311000,,1
+BMB-0055,Sajiku Bumbu Ikan Bakar 20 g,Sajiku,Bumbu & Penyedap,pcs,4000,,1
+BMB-0056,Sajiku Bumbu Ikan Bakar 20 g (Dus isi 72),Sajiku,Bumbu & Penyedap,dus,276500,,1
+SNK-0001,Chitato Sapi Panggang 68 g,Chitato,Snack & Biskuit,pcs,10500,,1
+SNK-0002,Chitato Sapi Panggang 68 g (Dus isi 20),Chitato,Snack & Biskuit,dus,201500,,1
+SNK-0003,Chitato Keju 68 g,Chitato,Snack & Biskuit,pcs,10500,,1
+SNK-0004,Chitato Keju 68 g (Dus isi 20),Chitato,Snack & Biskuit,dus,201500,,1
+SNK-0005,Chitato Lite Rumput Laut 68 g,Chitato,Snack & Biskuit,pcs,10500,,1
+SNK-0006,Chitato Lite Rumput Laut 68 g (Dus isi 20),Chitato,Snack & Biskuit,dus,201500,,1
+SNK-0007,Lays Rumput Laut 68 g,Lays,Snack & Biskuit,pcs,10500,,1
+SNK-0008,Lays Rumput Laut 68 g (Dus isi 20),Lays,Snack & Biskuit,dus,201500,,1
+SNK-0009,Lays Ayam BBQ 68 g,Lays,Snack & Biskuit,pcs,10500,,1
+SNK-0010,Lays Ayam BBQ 68 g (Dus isi 20),Lays,Snack & Biskuit,dus,201500,,1
+SNK-0011,Potabee Sapi Panggang 68 g,Potabee,Snack & Biskuit,pcs,9500,,1
+SNK-0012,Potabee Sapi Panggang 68 g (Dus isi 20),Potabee,Snack & Biskuit,dus,182500,,1
+SNK-0013,Potabee Rumput Laut 68 g,Potabee,Snack & Biskuit,pcs,9500,,1
+SNK-0014,Potabee Rumput Laut 68 g (Dus isi 20),Potabee,Snack & Biskuit,dus,182500,,1
+SNK-0015,Qtela Singkong Balado 60 g,Qtela,Snack & Biskuit,pcs,8500,,1
+SNK-0016,Qtela Singkong Balado 60 g (Dus isi 24),Qtela,Snack & Biskuit,dus,196000,,1
+SNK-0017,Cheetos Jagung Bakar 55 g,Cheetos,Snack & Biskuit,pcs,8000,,1
+SNK-0018,Cheetos Jagung Bakar 55 g (Dus isi 24),Cheetos,Snack & Biskuit,dus,184500,,1
+SNK-0019,Taro Net Seaweed 36 g,Taro,Snack & Biskuit,pcs,6000,,1
+SNK-0020,Taro Net Seaweed 36 g (Dus isi 30),Taro,Snack & Biskuit,dus,173000,,1
+SNK-0021,Oreo Original 133 g,Oreo,Snack & Biskuit,pcs,9500,,1
+SNK-0022,Oreo Original 133 g (Dus isi 24),Oreo,Snack & Biskuit,dus,219000,,1
+SNK-0023,Oreo Strawberry 133 g,Oreo,Snack & Biskuit,pcs,9500,,1
+SNK-0024,Oreo Strawberry 133 g (Dus isi 24),Oreo,Snack & Biskuit,dus,219000,,1
+SNK-0025,Oreo Coklat 133 g,Oreo,Snack & Biskuit,pcs,9500,,1
+SNK-0026,Oreo Coklat 133 g (Dus isi 24),Oreo,Snack & Biskuit,dus,219000,,1
+SNK-0027,Good Time Chocochips 78 g,Good Time,Snack & Biskuit,pcs,8500,,1
+SNK-0028,Good Time Chocochips 78 g (Dus isi 24),Good Time,Snack & Biskuit,dus,196000,,1
+SNK-0029,Roma Kelapa 189 g,Roma,Snack & Biskuit,pcs,10500,,1
+SNK-0030,Roma Kelapa 189 g (Dus isi 24),Roma,Snack & Biskuit,dus,242000,,1
+SNK-0031,Roma Malkist Cokelat 135 g,Roma,Snack & Biskuit,pcs,8500,,1
+SNK-0032,Roma Malkist Cokelat 135 g (Dus isi 24),Roma,Snack & Biskuit,dus,196000,,1
+SNK-0033,Roma Marie Susu 118 g,Roma,Snack & Biskuit,pcs,7500,,1
+SNK-0034,Roma Marie Susu 118 g (Dus isi 24),Roma,Snack & Biskuit,dus,173000,,1
+SNK-0035,Khong Guan Assorted Biskuit Kaleng 650 g,Khong Guan,Snack & Biskuit,pcs,68000,,1
+SNK-0036,Khong Guan Assorted Biskuit Kaleng 650 g (Dus isi 6),Khong Guan,Snack & Biskuit,dus,391500,,1
+SNK-0037,Biskuat Cokelat isi 8,Biskuat,Snack & Biskuit,pak,9500,,1
+SNK-0038,Biskuat Cokelat isi 8 (Dus isi 24),Biskuat,Snack & Biskuit,dus,219000,,1
+SNK-0039,Beng-Beng Wafer Cokelat 20 g,Beng-Beng,Snack & Biskuit,pcs,2500,,1
+SNK-0041,Tango Wafer Vanilla 41 g,Tango,Snack & Biskuit,pcs,3500,,1
+SNK-0042,Tango Wafer Vanilla 41 g (Dus isi 48),Tango,Snack & Biskuit,dus,161500,,1
+SNK-0043,Nabati Richeese Wafer Keju 47 g,Nabati,Snack & Biskuit,pcs,3000,,1
+SNK-0044,Nabati Richeese Wafer Keju 47 g (Dus isi 48),Nabati,Snack & Biskuit,dus,138000,,1
+SNK-0045,Silverqueen Almond 58 g,Silverqueen,Snack & Biskuit,pcs,14500,,1
+SNK-0046,Silverqueen Almond 58 g (Dus isi 24),Silverqueen,Snack & Biskuit,dus,334000,,1
+SNK-0047,Silverqueen Cashew 58 g,Silverqueen,Snack & Biskuit,pcs,14500,,1
+SNK-0048,Silverqueen Cashew 58 g (Dus isi 24),Silverqueen,Snack & Biskuit,dus,334000,,1
+SNK-0049,Cadbury Dairy Milk 62 g,Cadbury,Snack & Biskuit,pcs,14000,,1
+SNK-0050,Cadbury Dairy Milk 62 g (Dus isi 24),Cadbury,Snack & Biskuit,dus,322500,,1
+SNK-0051,Kopiko Permen Kopi 150 g,Kopiko,Snack & Biskuit,pcs,10500,,1
+SNK-0052,Kopiko Permen Kopi 150 g (Dus isi 24),Kopiko,Snack & Biskuit,dus,242000,,1
+SNK-0053,Mentos Roll Rasa Mint 29 g,Mentos,Snack & Biskuit,pcs,5000,,1
+SNK-0054,Mentos Roll Rasa Mint 29 g (Dus isi 48),Mentos,Snack & Biskuit,dus,230500,,1
+KOP-0001,Kapal Api Special Mix isi 10 sachet,Kapal Api,Kopi & Teh,pak,10500,,1
+KOP-0002,Kapal Api Special Mix isi 10 sachet (Dus isi 12),Kapal Api,Kopi & Teh,dus,121000,,1
+KOP-0003,Kapal Api Bubuk Special 165 g,Kapal Api,Kopi & Teh,pcs,14500,,1
+KOP-0004,Kapal Api Bubuk Special 165 g (Dus isi 24),Kapal Api,Kopi & Teh,dus,334000,,1
+KOP-0005,Kapal Api Bubuk Special 380 g,Kapal Api,Kopi & Teh,pcs,30500,,1
+KOP-0006,Kapal Api Bubuk Special 380 g (Dus isi 12),Kapal Api,Kopi & Teh,dus,351500,,1
+KOP-0007,ABC Kopi Susu isi 10 sachet,ABC,Kopi & Teh,pak,10500,,1
+KOP-0008,ABC Kopi Susu isi 10 sachet (Dus isi 12),ABC,Kopi & Teh,dus,121000,,1
+KOP-0009,ABC Mocca isi 10 sachet,ABC,Kopi & Teh,pak,10500,,1
+KOP-0010,ABC Mocca isi 10 sachet (Dus isi 12),ABC,Kopi & Teh,dus,121000,,1
+KOP-0011,Good Day Cappuccino isi 10 sachet,Good Day,Kopi & Teh,pak,13500,,1
+KOP-0012,Good Day Cappuccino isi 10 sachet (Dus isi 12),Good Day,Kopi & Teh,dus,155500,,1
+KOP-0013,Good Day Freeze isi 10 sachet,Good Day,Kopi & Teh,pak,13500,,1
+KOP-0014,Good Day Freeze isi 10 sachet (Dus isi 12),Good Day,Kopi & Teh,dus,155500,,1
+KOP-0015,Good Day Mocacinno isi 10 sachet,Good Day,Kopi & Teh,pak,13500,,1
+KOP-0016,Good Day Mocacinno isi 10 sachet (Dus isi 12),Good Day,Kopi & Teh,dus,155500,,1
+KOP-0017,Torabika Duo isi 10 sachet,Torabika,Kopi & Teh,pak,13000,,1
+KOP-0018,Torabika Duo isi 10 sachet (Dus isi 12),Torabika,Kopi & Teh,dus,150000,,1
+KOP-0019,Torabika Cappuccino isi 10 sachet,Torabika,Kopi & Teh,pak,13500,,1
+KOP-0020,Torabika Cappuccino isi 10 sachet (Dus isi 12),Torabika,Kopi & Teh,dus,155500,,1
+KOP-0021,Torabika Jahe Susu isi 10 sachet,Torabika,Kopi & Teh,pak,12500,,1
+KOP-0022,Torabika Jahe Susu isi 10 sachet (Dus isi 12),Torabika,Kopi & Teh,dus,144000,,1
+KOP-0023,Nescafe Classic Kaleng 100 g,Nescafe,Kopi & Teh,pcs,42000,,1
+KOP-0024,Nescafe Classic Kaleng 100 g (Dus isi 12),Nescafe,Kopi & Teh,dus,484000,,1
+KOP-0025,Nescafe Classic Sachet isi 20,Nescafe,Kopi & Teh,pak,27500,,1
+KOP-0026,Nescafe Classic Sachet isi 20 (Dus isi 12),Nescafe,Kopi & Teh,dus,317000,,1
+KOP-0027,Luwak White Koffie Original isi 10 sachet,Luwak,Kopi & Teh,pak,13500,,1
+KOP-0028,Luwak White Koffie Original isi 10 sachet (Dus isi 12),Luwak,Kopi & Teh,dus,155500,,1
+KOP-0029,Kopiko Brown Coffee isi 10 sachet,Kopiko,Kopi & Teh,pak,13000,,1
+KOP-0030,Kopiko Brown Coffee isi 10 sachet (Dus isi 12),Kopiko,Kopi & Teh,dus,150000,,1
+KOP-0031,Sariwangi Teh Celup isi 25,Sariwangi,Kopi & Teh,pak,8500,,1
+KOP-0032,Sariwangi Teh Celup isi 25 (Dus isi 24),Sariwangi,Kopi & Teh,dus,196000,,1
+KOP-0033,Sariwangi Teh Celup isi 50,Sariwangi,Kopi & Teh,pak,16000,,1
+KOP-0034,Sariwangi Teh Celup isi 50 (Dus isi 12),Sariwangi,Kopi & Teh,dus,184500,,1
+KOP-0035,Tong Tji Teh Celup Melati isi 25,Tong Tji,Kopi & Teh,pak,9500,,1
+KOP-0036,Tong Tji Teh Celup Melati isi 25 (Dus isi 24),Tong Tji,Kopi & Teh,dus,219000,,1
+KOP-0037,Tong Tji Teh Tubruk 200 g,Tong Tji,Kopi & Teh,pcs,13500,,1
+KOP-0039,Sosro Teh Poci Melati isi 25,Sosro,Kopi & Teh,pak,7500,,1
+KOP-0040,Sosro Teh Poci Melati isi 25 (Dus isi 24),Sosro,Kopi & Teh,dus,173000,,1
+KLG-0001,ABC Sarden Saus Tomat 155 g,ABC,Makanan Kaleng,pcs,9500,,1
+KLG-0002,ABC Sarden Saus Tomat 155 g (Dus isi 48),ABC,Makanan Kaleng,dus,438000,,1
+KLG-0003,ABC Sarden Saus Cabai 155 g,ABC,Makanan Kaleng,pcs,9500,,1
+KLG-0004,ABC Sarden Saus Cabai 155 g (Dus isi 48),ABC,Makanan Kaleng,dus,438000,,1
+KLG-0005,ABC Sarden Saus Tomat 425 g,ABC,Makanan Kaleng,pcs,20500,,1
+KLG-0006,ABC Sarden Saus Tomat 425 g (Dus isi 24),ABC,Makanan Kaleng,dus,472500,,1
+KLG-0007,Botan Sarden Saus Tomat 155 g,Botan,Makanan Kaleng,pcs,8500,,1
+KLG-0008,Botan Sarden Saus Tomat 155 g (Dus isi 48),Botan,Makanan Kaleng,dus,391500,,1
+KLG-0009,Maya Sarden Saus Tomat 155 g,Maya,Makanan Kaleng,pcs,8500,,1
+KLG-0010,Maya Sarden Saus Tomat 155 g (Dus isi 48),Maya,Makanan Kaleng,dus,391500,,1
+KLG-0011,Pronas Kornet Sapi 198 g,Pronas,Makanan Kaleng,pcs,26500,,1
+KLG-0012,Pronas Kornet Sapi 198 g (Dus isi 24),Pronas,Makanan Kaleng,dus,610500,,1
+KLG-0013,Pronas Kornet Sapi 340 g,Pronas,Makanan Kaleng,pcs,42000,,1
+KLG-0014,Pronas Kornet Sapi 340 g (Dus isi 24),Pronas,Makanan Kaleng,dus,967500,,1
+KLG-0015,Del Monte Fruit Cocktail 234 g,Del Monte,Makanan Kaleng,pcs,13500,,1
+KLG-0016,Del Monte Fruit Cocktail 234 g (Dus isi 24),Del Monte,Makanan Kaleng,dus,311000,,1
+KLG-0017,Cap Sapi Abon Sapi 100 g,Cap Sapi,Makanan Kaleng,pcs,27500,,1
+KLG-0018,Cap Sapi Abon Sapi 100 g (Dus isi 24),Cap Sapi,Makanan Kaleng,dus,633500,,1
+KLG-0019,Kara Santan Instan 65 ml,Kara,Makanan Kaleng,pcs,3500,,1
+KLG-0020,Kara Santan Instan 65 ml (Dus isi 48),Kara,Makanan Kaleng,dus,161500,,1
+KLG-0021,Kara Santan Instan 200 ml,Kara,Makanan Kaleng,pcs,9500,,1
+KLG-0022,Kara Santan Instan 200 ml (Dus isi 24),Kara,Makanan Kaleng,dus,219000,,1
+PRW-0001,Pepsodent Pencegah Gigi Berlubang 190 g,Pepsodent,Perawatan Tubuh,pcs,13500,,1
+PRW-0002,Pepsodent Pencegah Gigi Berlubang 190 g (Dus isi 48),Pepsodent,Perawatan Tubuh,dus,622000,,1
+PRW-0003,Pepsodent Herbal 190 g,Pepsodent,Perawatan Tubuh,pcs,13500,,1
+PRW-0004,Pepsodent Herbal 190 g (Dus isi 48),Pepsodent,Perawatan Tubuh,dus,622000,,1
+PRW-0005,Pepsodent Anak 50 g,Pepsodent,Perawatan Tubuh,pcs,6500,,1
+PRW-0006,Pepsodent Anak 50 g (Dus isi 48),Pepsodent,Perawatan Tubuh,dus,299500,,1
+PRW-0007,Close Up Menthol Fresh 160 g,Close Up,Perawatan Tubuh,pcs,12500,,1
+PRW-0008,Close Up Menthol Fresh 160 g (Dus isi 48),Close Up,Perawatan Tubuh,dus,576000,,1
+PRW-0009,Close Up Red Hot 160 g,Close Up,Perawatan Tubuh,pcs,12500,,1
+PRW-0010,Close Up Red Hot 160 g (Dus isi 48),Close Up,Perawatan Tubuh,dus,576000,,1
+PRW-0011,Lifebuoy Sabun Total 10 85 g,Lifebuoy,Perawatan Tubuh,pcs,3800,,1
+PRW-0012,Lifebuoy Sabun Total 10 85 g (Dus isi 72),Lifebuoy,Perawatan Tubuh,dus,262500,,1
+PRW-0013,Lifebuoy Sabun Cool Fresh 85 g,Lifebuoy,Perawatan Tubuh,pcs,3800,,1
+PRW-0014,Lifebuoy Sabun Cool Fresh 85 g (Dus isi 72),Lifebuoy,Perawatan Tubuh,dus,262500,,1
+PRW-0015,Lifebuoy Sabun Lemon Fresh 85 g,Lifebuoy,Perawatan Tubuh,pcs,3800,,1
+PRW-0016,Lifebuoy Sabun Lemon Fresh 85 g (Dus isi 72),Lifebuoy,Perawatan Tubuh,dus,262500,,1
+PRW-0017,Lux Sabun Soft Rose 85 g,Lux,Perawatan Tubuh,pcs,3800,,1
+PRW-0018,Lux Sabun Soft Rose 85 g (Dus isi 72),Lux,Perawatan Tubuh,dus,262500,,1
+PRW-0019,Lux Sabun Magical Spell 85 g,Lux,Perawatan Tubuh,pcs,3800,,1
+PRW-0020,Lux Sabun Magical Spell 85 g (Dus isi 72),Lux,Perawatan Tubuh,dus,262500,,1
+PRW-0021,Rexona Roll On Women 45 ml,Rexona,Perawatan Tubuh,pcs,17500,,1
+PRW-0022,Rexona Roll On Women 45 ml (Dus isi 24),Rexona,Perawatan Tubuh,dus,403000,,1
+PRW-0023,Rexona Roll On Men 45 ml,Rexona,Perawatan Tubuh,pcs,17500,,1
+PRW-0024,Rexona Roll On Men 45 ml (Dus isi 24),Rexona,Perawatan Tubuh,dus,403000,,1
+PRW-0025,Sunsilk Shampoo Black Shine 170 ml,Sunsilk,Perawatan Tubuh,pcs,14500,,1
+PRW-0026,Sunsilk Shampoo Black Shine 170 ml (Dus isi 24),Sunsilk,Perawatan Tubuh,dus,334000,,1
+PRW-0027,Sunsilk Shampoo Hijab Recharge 170 ml,Sunsilk,Perawatan Tubuh,pcs,14500,,1
+PRW-0028,Sunsilk Shampoo Hijab Recharge 170 ml (Dus isi 24),Sunsilk,Perawatan Tubuh,dus,334000,,1
+PRW-0029,Clear Shampoo Ice Cool Menthol 170 ml,Clear,Perawatan Tubuh,pcs,17500,,1
+PRW-0030,Clear Shampoo Ice Cool Menthol 170 ml (Dus isi 24),Clear,Perawatan Tubuh,dus,403000,,1
+PRW-0031,Clear Shampoo Complete Soft Care 170 ml,Clear,Perawatan Tubuh,pcs,17500,,1
+PRW-0032,Clear Shampoo Complete Soft Care 170 ml (Dus isi 24),Clear,Perawatan Tubuh,dus,403000,,1
+PRW-0033,Pantene Shampoo Hair Fall Control 135 ml,Pantene,Perawatan Tubuh,pcs,16500,,1
+PRW-0034,Pantene Shampoo Hair Fall Control 135 ml (Dus isi 24),Pantene,Perawatan Tubuh,dus,380000,,1
+PRW-0035,Vaseline Lotion Healthy Bright 100 ml,Vaseline,Perawatan Tubuh,pcs,14500,,1
+PRW-0036,Vaseline Lotion Healthy Bright 100 ml (Dus isi 24),Vaseline,Perawatan Tubuh,dus,334000,,1
+PRW-0037,Laurier Pembalut Super Slim isi 20,Laurier,Perawatan Tubuh,pak,17500,,1
+PRW-0038,Laurier Pembalut Super Slim isi 20 (Dus isi 24),Laurier,Perawatan Tubuh,dus,403000,,1
+PRW-0039,Charm Pembalut Extra Comfort isi 16,Charm,Perawatan Tubuh,pak,15500,,1
+PRW-0040,Charm Pembalut Extra Comfort isi 16 (Dus isi 24),Charm,Perawatan Tubuh,dus,357000,,1
+PRW-0041,Paseo Tisu Facial 250 lembar,Paseo,Perawatan Tubuh,pcs,11500,,1
+PRW-0042,Paseo Tisu Facial 250 lembar (Dus isi 24),Paseo,Perawatan Tubuh,dus,265000,,1
+PRW-0043,Nice Tisu Facial 250 lembar,Nice,Perawatan Tubuh,pcs,10500,,1
+PRW-0044,Nice Tisu Facial 250 lembar (Dus isi 24),Nice,Perawatan Tubuh,dus,242000,,1
+KBR-0001,Rinso Deterjen Bubuk Anti Noda 770 g,Rinso,Kebersihan Rumah,pcs,18500,,1
+KBR-0002,Rinso Deterjen Bubuk Anti Noda 770 g (Dus isi 12),Rinso,Kebersihan Rumah,dus,213000,,1
+KBR-0003,Rinso Deterjen Cair Pouch 700 ml,Rinso,Kebersihan Rumah,pcs,19500,,1
+KBR-0004,Rinso Deterjen Cair Pouch 700 ml (Dus isi 12),Rinso,Kebersihan Rumah,dus,224500,,1
+KBR-0005,Daia Deterjen Bubuk Putih 770 g,Daia,Kebersihan Rumah,pcs,16500,,1
+KBR-0006,Daia Deterjen Bubuk Putih 770 g (Dus isi 12),Daia,Kebersihan Rumah,dus,190000,,1
+KBR-0007,Daia Deterjen Bubuk Lavender 770 g,Daia,Kebersihan Rumah,pcs,16500,,1
+KBR-0008,Daia Deterjen Bubuk Lavender 770 g (Dus isi 12),Daia,Kebersihan Rumah,dus,190000,,1
+KBR-0009,Attack Easy Wash 800 g,Attack,Kebersihan Rumah,pcs,21500,,1
+KBR-0010,Attack Easy Wash 800 g (Dus isi 12),Attack,Kebersihan Rumah,dus,247500,,1
+KBR-0011,So Klin Deterjen Bubuk 800 g,So Klin,Kebersihan Rumah,pcs,16000,,1
+KBR-0012,So Klin Deterjen Bubuk 800 g (Dus isi 12),So Klin,Kebersihan Rumah,dus,184500,,1
+KBR-0013,Molto Pewangi Pelembut Pouch 900 ml,Molto,Kebersihan Rumah,pcs,17500,,1
+KBR-0014,Molto Pewangi Pelembut Pouch 900 ml (Dus isi 12),Molto,Kebersihan Rumah,dus,201500,,1
+KBR-0015,Molto Ultra Sekali Bilas Pouch 780 ml,Molto,Kebersihan Rumah,pcs,16500,,1
+KBR-0016,Molto Ultra Sekali Bilas Pouch 780 ml (Dus isi 12),Molto,Kebersihan Rumah,dus,190000,,1
+KBR-0017,Sunlight Pencuci Piring Jeruk Nipis 755 ml,Sunlight,Kebersihan Rumah,pcs,15500,,1
+KBR-0018,Sunlight Pencuci Piring Jeruk Nipis 755 ml (Dus isi 12),Sunlight,Kebersihan Rumah,dus,178500,,1
+KBR-0019,Sunlight Pencuci Piring Lime 400 ml,Sunlight,Kebersihan Rumah,pcs,9500,,1
+KBR-0020,Sunlight Pencuci Piring Lime 400 ml (Dus isi 24),Sunlight,Kebersihan Rumah,dus,219000,,1
+KBR-0021,Mama Lemon Pencuci Piring 780 ml,Mama Lemon,Kebersihan Rumah,pcs,15000,,1
+KBR-0022,Mama Lemon Pencuci Piring 780 ml (Dus isi 12),Mama Lemon,Kebersihan Rumah,dus,173000,,1
+KBR-0023,Vixal Pembersih Porselen 800 ml,Vixal,Kebersihan Rumah,pcs,16500,,1
+KBR-0024,Vixal Pembersih Porselen 800 ml (Dus isi 12),Vixal,Kebersihan Rumah,dus,190000,,1
+KBR-0025,Wipol Karbol Cemara 780 ml,Wipol,Kebersihan Rumah,pcs,14500,,1
+KBR-0026,Wipol Karbol Cemara 780 ml (Dus isi 12),Wipol,Kebersihan Rumah,dus,167000,,1
+KBR-0027,Wipol Karbol Pine 780 ml,Wipol,Kebersihan Rumah,pcs,14500,,1
+KBR-0028,Wipol Karbol Pine 780 ml (Dus isi 12),Wipol,Kebersihan Rumah,dus,167000,,1
+KBR-0029,Super Pell Pembersih Lantai Cemara 770 ml,Super Pell,Kebersihan Rumah,pcs,14500,,1
+KBR-0030,Super Pell Pembersih Lantai Cemara 770 ml (Dus isi 12),Super Pell,Kebersihan Rumah,dus,167000,,1
+KBR-0031,Harpic Pembersih Toilet 450 ml,Harpic,Kebersihan Rumah,pcs,14500,,1
+KBR-0032,Harpic Pembersih Toilet 450 ml (Dus isi 12),Harpic,Kebersihan Rumah,dus,167000,,1
+KBR-0033,Baygon Insektisida Aerosol 600 ml,Baygon,Kebersihan Rumah,pak,36500,,1
+KBR-0034,Baygon Insektisida Aerosol 600 ml (Dus isi 12),Baygon,Kebersihan Rumah,dus,420500,,1
+KBR-0035,Hit Insektisida Aerosol 600 ml,Hit,Kebersihan Rumah,pak,36000,,1
+KBR-0036,Hit Insektisida Aerosol 600 ml (Dus isi 12),Hit,Kebersihan Rumah,dus,414500,,1
+KBR-0037,Bayclin Pemutih Pakaian 1 L,Bayclin,Kebersihan Rumah,pcs,18000,,1
+KBR-0038,Bayclin Pemutih Pakaian 1 L (Dus isi 12),Bayclin,Kebersihan Rumah,dus,207500,,1
+KBR-0039,Stella Pengharum Ruangan Apel 42 g,Stella,Kebersihan Rumah,pcs,9500,,1
+KBR-0040,Stella Pengharum Ruangan Apel 42 g (Dus isi 24),Stella,Kebersihan Rumah,dus,219000,,1
+BYI-0001,Sweety Popok Pants M isi 34,Sweety,Kebutuhan Bayi,pak,62000,,1
+BYI-0002,Sweety Popok Pants M isi 34 (Dus isi 4),Sweety,Kebutuhan Bayi,dus,238000,,1
+BYI-0003,Sweety Popok Pants L isi 30,Sweety,Kebutuhan Bayi,pak,62000,,1
+BYI-0004,Sweety Popok Pants L isi 30 (Dus isi 4),Sweety,Kebutuhan Bayi,dus,238000,,1
+BYI-0005,Mamy Poko Pants Standar L isi 26,Mamy Poko,Kebutuhan Bayi,pak,58000,,1
+BYI-0006,Mamy Poko Pants Standar L isi 26 (Dus isi 4),Mamy Poko,Kebutuhan Bayi,dus,222500,,1
+BYI-0007,Mamy Poko Pants Standar XL isi 22,Mamy Poko,Kebutuhan Bayi,pak,58000,,1
+BYI-0008,Mamy Poko Pants Standar XL isi 22 (Dus isi 4),Mamy Poko,Kebutuhan Bayi,dus,222500,,1
+BYI-0009,Zwitsal Baby Powder 100 g,Zwitsal,Kebutuhan Bayi,pcs,15500,,1
+BYI-0010,Zwitsal Baby Powder 100 g (Dus isi 24),Zwitsal,Kebutuhan Bayi,dus,357000,,1
+BYI-0011,Zwitsal Baby Oil 100 ml,Zwitsal,Kebutuhan Bayi,pcs,20500,,1
+BYI-0012,Zwitsal Baby Oil 100 ml (Dus isi 24),Zwitsal,Kebutuhan Bayi,dus,472500,,1
+BYI-0013,Cussons Baby Bedak Bayi Classic 100 g,Cussons Baby,Kebutuhan Bayi,pcs,15000,,1
+BYI-0014,Cussons Baby Bedak Bayi Classic 100 g (Dus isi 24),Cussons Baby,Kebutuhan Bayi,dus,345500,,1
+BYI-0015,SGM Susu Bayi Eksplor 1+ 400 g,SGM,Kebutuhan Bayi,pcs,57000,,1
+BYI-0016,SGM Susu Bayi Eksplor 1+ 400 g (Dus isi 12),SGM,Kebutuhan Bayi,dus,656500,,1
