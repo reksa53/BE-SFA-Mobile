@@ -5,8 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ManagerAuth;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\SalesController;
 
-Route::post('/register', [ManagerAuth::class, 'register']);
+
+// Route::post('/register', [ManagerAuth::class, 'register']);
 Route::post('/login', [ManagerAuth::class, 'login']);
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/product-filters', [ProductController::class, 'filters']);
@@ -19,6 +21,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/customers/{id}', [CustomerController::class, 'show']);
 
     Route::middleware('role:manager')->group(function () {
+        Route::get('/sales', [SalesController::class, 'index']);
+        Route::post('/sales', [SalesController::class, 'store']);
         Route::post('/customers', [CustomerController::class, 'store']);
         Route::post('/customers/{customer}', [CustomerController::class, 'update']); // POST karena multipart
         Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
