@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\ManagerAuth;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\SalesController;
-
+use App\Http\Controllers\Api\VisitController;   // BARU (langkah 1)
 
 // Route::post('/register', [ManagerAuth::class, 'register']);
 Route::post('/login', [ManagerAuth::class, 'login']);
@@ -20,9 +20,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/customers', [CustomerController::class, 'index']);
     Route::get('/customers/{id}', [CustomerController::class, 'show']);
 
+    // BARU (langkah 2): route untuk Sales
+    Route::get('/my-visits', [VisitController::class, 'mine']);
+    Route::patch('/visits/{visit}/report', [VisitController::class, 'report']);
+
     Route::middleware('role:manager')->group(function () {
         Route::get('/sales', [SalesController::class, 'index']);
         Route::post('/sales', [SalesController::class, 'store']);
+
+        // BARU (langkah 3): route untuk Manager
+        Route::get('/sales/{sales}/visits', [VisitController::class, 'indexBySales']);
+        Route::post('/visits', [VisitController::class, 'store']);
+        Route::put('/visits/{visit}', [VisitController::class, 'update']);
+        Route::delete('/visits/{visit}', [VisitController::class, 'destroy']);
+
         Route::post('/customers', [CustomerController::class, 'store']);
         Route::post('/customers/{customer}', [CustomerController::class, 'update']); // POST karena multipart
         Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
