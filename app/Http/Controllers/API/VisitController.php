@@ -7,6 +7,8 @@ use App\Http\Resources\VisitResource;
 use App\Models\Customer;
 use App\Models\User;
 use App\Models\Visit;
+use App\Services\VisitScheduleGenerator;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -20,6 +22,12 @@ class VisitController extends Controller
         abort_unless($sales->role === 'sales', 404);
 
         $request->validate(['month' => 'nullable|date_format:Y-m']);
+
+        // Buat jadwal mingguan otomatis untuk bulan yang dilihat (kalau belum).
+        app(VisitScheduleGenerator::class)->ensureMonth(
+            $sales->id,
+            $request->month ? Carbon::createFromFormat('Y-m-d', $request->month . '-01') : now()
+        );
 
         $visits = Visit::with('customer')
             ->where('sales_id', $sales->id)
@@ -107,6 +115,11 @@ class VisitController extends Controller
     // GET /my-visits
     public function mine(Request $request)
     {
+        // Jadwal mingguan otomatis: bulan ini dan bulan depan.
+        $generator = app(VisitScheduleGenerator::class);
+        $generator->ensureMonth($request->user()->id, now());
+        $generator->ensureMonth($request->user()->id, now()->addMonthNoOverflow());
+
         $visits = Visit::with('customer')
             ->where('sales_id', $request->user()->id)
             ->orderBy('visit_date')
