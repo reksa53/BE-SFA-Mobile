@@ -20,13 +20,18 @@ class OrderController extends Controller
             ->with(['customer:id,name', 'sales:id,name', 'items'])
             ->status($request->status)
             ->period($request->period)
-            ->when($request->search, fn ($q, $s) => $q->whereHas(
-                'customer', fn ($c) => $c->where('name', 'like', "%{$s}%")
+            ->when($request->customer_id, fn($q, $id) => $q->where('customer_id', $id)) // BARU
+            ->when($request->search, fn($q, $s) => $q->whereHas(
+                'customer',
+                fn($c) => $c->where('name', 'like', "%{$s}%")
             ))
             ->latest()
-            ->paginate(15);
+            ->paginate(min($request->integer('per_page', 15), 100)); // BARU
 
-        $all = Order::visibleTo($request->user())->period($request->period)->get();
+        $all = Order::visibleTo($request->user())
+            ->period($request->period)
+            ->when($request->customer_id, fn($q, $id) => $q->where('customer_id', $id)) // BARU
+            ->get();
 
         return OrderResource::collection($orders)->additional(['summary' => [
             'all'      => $all->count(),

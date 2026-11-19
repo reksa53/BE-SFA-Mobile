@@ -18,7 +18,11 @@ class VisitResource extends JsonResource
             'status'      => $this->status,
             'note'        => $this->note,
             'reported_at' => $this->reported_at?->toIso8601String(),
-            'customer'    => $this->whenLoaded('customer', fn () => [
+            'sales'       => $this->whenLoaded('sales', fn() => $this->sales ? [
+                'id'   => $this->sales->id,
+                'name' => $this->sales->name,
+            ] : null),
+            'customer'    => $this->whenLoaded('customer', fn() => [
                 'id'      => $this->customer->id,
                 'code'    => $this->customer->code,
                 'name'    => $this->customer->name,

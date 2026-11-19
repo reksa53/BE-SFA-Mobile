@@ -13,7 +13,16 @@ class Order extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['customer_id', 'sales_id', 'status', 'notes'];
+    protected $fillable = [
+        'customer_id',
+        'sales_id',
+        'status',
+        'notes',
+        'order_number',
+        'reviewed_by',
+        'reviewed_at',
+        'rejection_reason',
+    ];
 
     protected $casts = ['reviewed_at' => 'datetime'];
 
@@ -34,7 +43,7 @@ class Order extends Model
 
     public function getTotalAttribute(): int
     {
-        return $this->items->sum(fn ($i) => $i->unit_price * $i->quantity);
+        return $this->items->sum(fn($i) => $i->unit_price * $i->quantity);
     }
 
     // Manager lihat semua, Sales hanya miliknya (sama pola dengan Customer::visibleTo)
@@ -45,7 +54,7 @@ class Order extends Model
 
     public function scopeStatus(Builder $q, ?string $status): Builder
     {
-        return $q->when($status, fn ($q, $s) => $q->where('status', $s));
+        return $q->when($status, fn($q, $s) => $q->where('status', $s));
     }
 
     public function scopePeriod(Builder $q, ?string $period): Builder
@@ -72,7 +81,7 @@ class Order extends Model
 
             $order->update([
                 'status'      => 'accepted',
-                'order_number'=> InvoiceNumber::generate(),
+                'order_number' => InvoiceNumber::generate(),
                 'reviewed_by' => $manager->id,
                 'reviewed_at' => now(),
             ]);
@@ -97,7 +106,7 @@ class Order extends Model
     private function allocateStock(OrderItem $item): void
     {
         $batches = ProductBatch::where('product_id', $item->product_id)
-            ->where(fn ($q) => $q->whereNull('expiry_date')->orWhere('expiry_date', '>=', today()))
+            ->where(fn($q) => $q->whereNull('expiry_date')->orWhere('expiry_date', '>=', today()))
             ->where('quantity', '>', 0)
             ->orderByRaw('expiry_date IS NULL, expiry_date ASC')
             ->lockForUpdate()
@@ -116,4 +125,3 @@ class Order extends Model
         }
     }
 }
-

@@ -11,8 +11,6 @@ class Customer extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['assigned_sales_id', 'name', 'owner_name', 'phone', 'address', 'photo_path', 'notes'];
-
     protected static function booted(): void
     {
         static::creating(function (Customer $c) {
@@ -32,4 +30,19 @@ class Customer extends Model
     {
         return $this->belongsTo(User::class, 'assigned_sales_id');
     }
+
+    protected $fillable = [
+        'assigned_sales_id',
+        'visit_day',
+        'name',
+        'owner_name',
+        'phone',
+        'address',
+        'photo_path',
+        'notes',
+    ];
+
+    protected $casts = [
+        'visit_day' => 'integer',
+    ];
 }

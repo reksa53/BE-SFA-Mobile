@@ -16,6 +16,7 @@ Route::get('/products', [ProductController::class, 'index']);
 Route::get('/product-filters', [ProductController::class, 'filters']);
 Route::get('/products/{id}', [ProductController::class, 'show']);
 
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [ManagerAuth::class, 'logout']);
 
@@ -28,8 +29,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/orders', [OrderController::class, 'index']);
     Route::get('/orders/{id}', [OrderController::class, 'show']);
+    Route::get('/customers/{id}/visits', [VisitController::class, 'indexByCustomer']);
 
-        Route::middleware('role:manager')->group(function () {
+    Route::middleware('role:manager')->group(function () {
         Route::get('/sales', [SalesController::class, 'index']);
         Route::post('/sales', [SalesController::class, 'store']);
 

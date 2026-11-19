@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\VisitController;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\VisitResource;
+use App\Models\Customer;
 use App\Models\User;
 use App\Models\Visit;
 use Illuminate\Http\Request;
@@ -46,11 +46,11 @@ class VisitController extends Controller
         // Status dikunci di server: jadwal baru selalu scheduled.
         $visit = Visit::create($data + ['status' => Visit::SCHEDULED]);
 
-        return (new VisitResource($visit->load('customer')))
+        return (new VisitResource($visit->load(['customer', 'sales:id,name'])))
             ->response()->setStatusCode(201);
     }
 
-    // PUT /visits/{visit}  (ubah toko / tanggal; hanya yang masih scheduled)
+    // PUT /visits/{visit}  (ubah toko / tanggal / sales; hanya yang masih scheduled)
     public function update(Request $request, Visit $visit)
     {
         abort_unless(
@@ -60,13 +60,15 @@ class VisitController extends Controller
         );
 
         $data = $request->validate([
+            // opsional: dipakai saat customer dipindah ke sales lain
+            'sales_id'    => ['sometimes', Rule::exists('users', 'id')->where('role', 'sales')],
             'customer_id' => ['required', Rule::exists('customers', 'id')->whereNull('deleted_at')],
             'visit_date'  => 'required|date_format:Y-m-d',
         ]);
 
         $visit->update($data);
 
-        return new VisitResource($visit->load('customer'));
+        return new VisitResource($visit->load(['customer', 'sales:id,name']));
     }
 
     // DELETE /visits/{visit}  (hanya yang masih scheduled)
@@ -81,6 +83,23 @@ class VisitController extends Controller
         $visit->delete();
 
         return response()->noContent();
+    }
+
+    // ───────────── Manager & Sales ─────────────
+
+    // GET /customers/{id}/visits
+    // Manager: semua customer. Sales: hanya customer miliknya (selain itu 404).
+    public function indexByCustomer(Request $request, int $id)
+    {
+        $customer = Customer::visibleTo($request->user())->findOrFail($id);
+
+        $visits = Visit::with(['sales:id,name', 'customer'])
+            ->where('customer_id', $customer->id)
+            ->orderBy('visit_date')
+            ->orderBy('id')
+            ->get();
+
+        return VisitResource::collection($visits);
     }
 
     // ───────────── Sales ─────────────
