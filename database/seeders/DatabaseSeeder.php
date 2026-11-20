@@ -3,34 +3,31 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
+// Catatan: jangan pakai trait WithoutModelEvents di sini. Kode customer
+// (CUST-XXXXX) dibuat lewat event model, jadi event harus tetap aktif.
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $password = Hash::make('12345678');
 
-        // database/seeders/DatabaseSeeder.php
-        User::updateOrCreate(['email' => 'manager@gmail.com'], [
-            'name' => 'Manager',
-            'password' => Hash::make('12345678'),
-            'role' => 'manager',
-        ]);
-        User::updateOrCreate(['email' => 'sales@gmail.com'], [
-            'name' => 'Sales Satu',
-            'password' => Hash::make('12345678'),
-            'role' => 'sales',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'manager@gmail.com'],
+            ['name' => 'Manager', 'password' => $password, 'role' => 'manager', 'is_active' => true],
+        );
 
-        $this->call(ProductSeeder::class);
+        User::updateOrCreate(
+            ['email' => 'sales@gmail.com'],
+            ['name' => 'Sales Satu', 'password' => $password, 'role' => 'sales', 'is_active' => true],
+        );
+
+        // Urutan penting: sales dulu, baru customer.
+        $this->call([
+            SalesSeeder::class,
+            CustomerSeeder::class,
+        ]);
     }
 }
