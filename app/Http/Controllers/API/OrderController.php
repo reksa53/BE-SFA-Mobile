@@ -16,28 +16,24 @@ class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $orders = Order::visibleTo($request->user())
+        $base = Order::visibleTo($request->user())
+            ->period($request->period)
+            ->when($request->customer_id, fn ($q, $id) => $q->where('customer_id', $id));
+
+        $orders = (clone $base)
             ->with(['customer:id,name', 'sales:id,name', 'items'])
             ->status($request->status)
-            ->period($request->period)
-            ->when($request->customer_id, fn($q, $id) => $q->where('customer_id', $id)) // BARU
-            ->when($request->search, fn($q, $s) => $q->whereHas(
-                'customer',
-                fn($c) => $c->where('name', 'like', "%{$s}%")
-            ))
+            ->when($request->search, fn ($q, $s) => $q->whereHas('customer', fn ($c) => $c->where('name', 'like', "%{$s}%")))
             ->latest()
-            ->paginate(min($request->integer('per_page', 15), 100)); // BARU
+            ->paginate(min($request->integer('per_page', 15), 100));
 
-        $all = Order::visibleTo($request->user())
-            ->period($request->period)
-            ->when($request->customer_id, fn($q, $id) => $q->where('customer_id', $id)) // BARU
-            ->get();
+        $counts = $base->toBase()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
         return OrderResource::collection($orders)->additional(['summary' => [
-            'all'      => $all->count(),
-            'pending'  => $all->where('status', 'pending')->count(),
-            'accepted' => $all->where('status', 'accepted')->count(),
-            'rejected' => $all->where('status', 'rejected')->count(),
+            'all'      => $counts->sum(),
+            'pending'  => $counts->get('pending', 0),
+            'accepted' => $counts->get('accepted', 0),
+            'rejected' => $counts->get('rejected', 0),
         ]]);
     }
 
