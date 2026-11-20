@@ -54,11 +54,14 @@ class VisitScheduleGenerator
                     if ($sudahAda) {
                         continue;
                     }
-                    Visit::create([
+                    // is_auto = true: jadwal buatan sistem, boleh dibuat ulang kalau
+                    // sales / hari kunjungan toko diubah.
+                    Visit::forceCreate([
                         'sales_id'    => $salesId,
                         'customer_id' => $toko->id,
                         'visit_date'  => $tgl->toDateString(),
                         'status'      => Visit::SCHEDULED,
+                        'is_auto'     => true,
                     ]);
                 }
 

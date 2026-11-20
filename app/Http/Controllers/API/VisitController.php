@@ -23,11 +23,14 @@ class VisitController extends Controller
 
         $request->validate(['month' => 'nullable|date_format:Y-m']);
 
-        // Buat jadwal mingguan otomatis untuk bulan yang dilihat (kalau belum).
-        app(VisitScheduleGenerator::class)->ensureMonth(
-            $sales->id,
-            $request->month ? Carbon::createFromFormat('Y-m-d', $request->month . '-01') : now()
-        );
+        // Buat jadwal mingguan otomatis (bulan yang diminta, atau 3 bulan ke depan).
+        $generator = app(VisitScheduleGenerator::class);
+        $bulanList = $request->month
+            ? [Carbon::createFromFormat('Y-m-d', $request->month . '-01')]
+            : [now(), now()->addMonthNoOverflow(), now()->addMonthsNoOverflow(2)];
+        foreach ($bulanList as $bulan) {
+            $generator->ensureMonth($sales->id, $bulan);
+        }
 
         $visits = Visit::with('customer')
             ->where('sales_id', $sales->id)
@@ -115,10 +118,11 @@ class VisitController extends Controller
     // GET /my-visits
     public function mine(Request $request)
     {
-        // Jadwal mingguan otomatis: bulan ini dan bulan depan.
+        // Jadwal mingguan otomatis: bulan ini dan 2 bulan ke depan.
         $generator = app(VisitScheduleGenerator::class);
-        $generator->ensureMonth($request->user()->id, now());
-        $generator->ensureMonth($request->user()->id, now()->addMonthNoOverflow());
+        foreach ([now(), now()->addMonthNoOverflow(), now()->addMonthsNoOverflow(2)] as $bulan) {
+            $generator->ensureMonth($request->user()->id, $bulan);
+        }
 
         $visits = Visit::with('customer')
             ->where('sales_id', $request->user()->id)
