@@ -219,7 +219,7 @@ class CustomerSeeder extends Seeder
     {
         return User::where('role', 'sales')
             ->where('is_active', true)
-            ->where('email', 'like', 'sales__@sfa.test')
+            ->where('email', 'like', 'sales__@gmail.com')
             ->orderBy('id')
             ->get()
             ->values();
