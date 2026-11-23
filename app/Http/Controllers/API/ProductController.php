@@ -8,8 +8,8 @@ use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use App\Services\Cloudinary;
 
 class ProductController extends Controller
 {
@@ -71,8 +71,11 @@ class ProductController extends Controller
         $product = DB::transaction(function () use ($request) {
             $data = $request->safe()->except(['photo', 'batch']);
             if ($request->hasFile('photo')) {
-                $data['photo_path'] = $request->file('photo')->store('products', 'public');
+                $new = Cloudinary::upload($request->file('photo'), 'products');
+                if ($product->photo_path) Cloudinary::delete($product->photo_path); // foto lama dibuang setelah yang baru berhasil
+                $data['photo_path'] = $new;
             }
+                $data['photo_path'] = Cloudinary::upload($request->file('photo'), 'products');
             $product = Product::create($data);
             $this->addBatchTo($product, $request->validated('batch'));
 
@@ -86,9 +89,12 @@ class ProductController extends Controller
     {
         $data = $request->safe()->except('photo');
         if ($request->hasFile('photo')) {
-            if ($product->photo_path) Storage::disk('public')->delete($product->photo_path);
-            $data['photo_path'] = $request->file('photo')->store('products', 'public');
+            $new = Cloudinary::upload($request->file('photo'), 'products');
+            if ($product->photo_path) Cloudinary::delete($product->photo_path); // foto lama dibuang setelah yang baru berhasil
+            $data['photo_path'] = $new;
         }
+            if ($product->photo_path) Storage::disk('public')->delete($product->photo_path);
+            $data['photo_path'] = Cloudinary::upload($request->file('photo'), 'products');
         $product->update($data);
 
         return new ProductResource($this->find($product->id));

@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Services\Cloudinary;
 
 class ProductResource extends JsonResource
 {
@@ -17,7 +18,7 @@ class ProductResource extends JsonResource
             'category'       => $this->category,
             'unit'           => $this->unit,
             'price'          => $this->price,
-            'photo_url'      => $this->photo_path ? asset('storage/'.$this->photo_path) : null,
+            'photo_url'      => Cloudinary::url($this->photo_path),
             'is_active'      => $this->is_active,
             'stock'          => (int) ($this->stock ?? 0),
             'nearest_expiry' => $this->nearest_expiry,
