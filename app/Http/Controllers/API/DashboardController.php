@@ -24,7 +24,7 @@ class DashboardController extends Controller
     private const INACTIVE_DAYS = 30;
 
     // GET /dashboard  (isi berbeda per role; periode = bulan berjalan)
-    public function __invoke(Request $request)
+    public function index(Request $request)
     {
         $user = $request->user();
         $from = now()->startOfMonth();
