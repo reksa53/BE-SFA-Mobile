@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\SalesResource;
+use App\Models\Customer;
 use App\Models\User;
+use App\Models\Visit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class SalesController extends Controller
@@ -45,5 +48,31 @@ class SalesController extends Controller
         ]);
 
         return (new SalesResource($user))->response()->setStatusCode(201);
+    }
+
+    // DELETE /sales/{sales}  (khusus manager)
+    // Sales tidak dihapus dari database (riwayat kunjungan tetap utuh), tetapi:
+    //  - dinonaktifkan dan semua token loginnya dicabut,
+    //  - toko miliknya jadi belum ditugaskan,
+    //  - jadwal kunjungan yang belum dikerjakan (hari ini dan ke depan) dihapus.
+    public function destroy(User $sales)
+    {
+        abort_unless($sales->role === 'sales', 404);
+
+        DB::transaction(function () use ($sales) {
+            Visit::where('sales_id', $sales->id)
+                ->where('status', Visit::SCHEDULED)
+                ->whereDate('visit_date', '>=', now()->toDateString())
+                ->delete();
+
+            // visit_day ikut dikosongkan: hari kunjungan hanya berarti kalau ada sales.
+            Customer::where('assigned_sales_id', $sales->id)
+                ->update(['assigned_sales_id' => null, 'visit_day' => null]);
+
+            $sales->tokens()->delete();
+            $sales->update(['is_active' => false]);
+        });
+
+        return response()->noContent();
     }
 }

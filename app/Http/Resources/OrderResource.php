@@ -14,6 +14,7 @@ class OrderResource extends JsonResource
             'order_number' => $this->order_number,
             'status'       => $this->status,
             'notes'        => $this->notes,
+            'rejection_reason' => $this->rejection_reason,
             'created_at'   => $this->created_at,
             'reviewed_at'  => $this->reviewed_at,
             'customer'     => ['id' => $this->customer?->id, 'name' => $this->customer?->name],
@@ -23,6 +24,7 @@ class OrderResource extends JsonResource
                 'unit_price'   => (int) $i->unit_price,
                 'quantity'     => $i->quantity,
                 'subtotal'     => (int) ($i->unit_price * $i->quantity),
+                'product_id'   => $i->product_id,
             ]),
             'total'        => $this->total,
         ];

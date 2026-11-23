@@ -34,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:manager')->group(function () {
         Route::get('/sales', [SalesController::class, 'index']);
         Route::post('/sales', [SalesController::class, 'store']);
+        Route::delete('/sales/{sales}', [SalesController::class, 'destroy']);
 
         // BARU (langkah 3): route untuk Manager
         Route::get('/sales/{sales}/visits', [VisitController::class, 'indexBySales']);

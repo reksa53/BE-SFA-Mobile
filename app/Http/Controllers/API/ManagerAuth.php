@@ -49,6 +49,15 @@ class ManagerAuth extends Controller
             ], 401);
         }
 
+        // Akun yang dinonaktifkan (mis. sales yang dihapus Manager) tidak bisa masuk.
+        // null dianggap aktif supaya akun lama tanpa nilai is_active tidak terkunci.
+        if ($user->is_active !== null && !$user->is_active) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Akun ini sudah dinonaktifkan',
+            ], 401);
+        }
+
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
