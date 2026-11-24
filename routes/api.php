@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\ManagerAuth;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\SalesController;
 use App\Http\Controllers\Api\VisitController;   // BARU (langkah 1)
 use App\Http\Controllers\Api\OrderController;
@@ -20,6 +21,9 @@ Route::get('/products/{id}', [ProductController::class, 'show']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [ManagerAuth::class, 'logout']);
+
+    // Ganti / hapus foto profil sendiri (manager maupun sales)
+    Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
 
     Route::get('/dashboard', [DashboardController::class, 'index']);
     Route::get('/customers', [CustomerController::class, 'index']);
@@ -36,6 +40,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:manager')->group(function () {
         Route::get('/sales', [SalesController::class, 'index']);
         Route::post('/sales', [SalesController::class, 'store']);
+        Route::post('/sales/{sales}/photo', [SalesController::class, 'updatePhoto']); // POST karena multipart
         Route::delete('/sales/{sales}', [SalesController::class, 'destroy']);
 
         // BARU (langkah 3): route untuk Manager
