@@ -10,6 +10,7 @@ use App\Models\Visit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class SalesController extends Controller
 {
@@ -48,6 +49,32 @@ class SalesController extends Controller
         ]);
 
         return (new SalesResource($user))->response()->setStatusCode(201);
+    }
+
+    // POST /sales/{sales}/photo  (khusus manager)
+    // Ganti foto sales (kirim `photo`) atau hapus foto (kirim `remove=1`).
+    // POST karena multipart, sama seperti update customer.
+    public function updatePhoto(Request $request, User $sales)
+    {
+        abort_unless($sales->role === 'sales', 404);
+
+        $request->validate([
+            'photo'  => 'required_without:remove|nullable|image|max:2048',
+            'remove' => 'nullable|boolean',
+        ]);
+
+        // File lama dihapus supaya storage tidak menumpuk.
+        if ($sales->photo_path) {
+            Storage::disk('public')->delete($sales->photo_path);
+        }
+
+        $sales->update([
+            'photo_path' => $request->hasFile('photo')
+                ? $request->file('photo')->store('sales', 'public')
+                : null,
+        ]);
+
+        return new SalesResource($sales->fresh());
     }
 
     // DELETE /sales/{sales}  (khusus manager)

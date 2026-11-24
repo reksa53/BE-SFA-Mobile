@@ -63,7 +63,9 @@ class ManagerAuth extends Controller
         return response()->json([
             'success'    => true,
             'message'    => 'Login berhasil',
-            'data'       => $user,
+            'data'       => array_merge($user->toArray(), [
+    'photo_url' => $user->photo_path ? asset('storage/' . $user->photo_path) : null,
+]),
             'token'      => $token,
             'token_type' => 'Bearer',
         ]);
