@@ -71,11 +71,9 @@ class ProductController extends Controller
         $product = DB::transaction(function () use ($request) {
             $data = $request->safe()->except(['photo', 'batch']);
             if ($request->hasFile('photo')) {
-                $new = Cloudinary::upload($request->file('photo'), 'products');
-                if ($product->photo_path) Cloudinary::delete($product->photo_path); // foto lama dibuang setelah yang baru berhasil
-                $data['photo_path'] = $new;
-            }
                 $data['photo_path'] = Cloudinary::upload($request->file('photo'), 'products');
+            }
+
             $product = Product::create($data);
             $this->addBatchTo($product, $request->validated('batch'));
 
@@ -90,11 +88,12 @@ class ProductController extends Controller
         $data = $request->safe()->except('photo');
         if ($request->hasFile('photo')) {
             $new = Cloudinary::upload($request->file('photo'), 'products');
-            if ($product->photo_path) Cloudinary::delete($product->photo_path); // foto lama dibuang setelah yang baru berhasil
+            if ($product->photo_path) {
+                Cloudinary::delete($product->photo_path); // foto lama dibuang setelah yang baru berhasil
+            }
             $data['photo_path'] = $new;
         }
-            if ($product->photo_path) Storage::disk('public')->delete($product->photo_path);
-            $data['photo_path'] = Cloudinary::upload($request->file('photo'), 'products');
+
         $product->update($data);
 
         return new ProductResource($this->find($product->id));
