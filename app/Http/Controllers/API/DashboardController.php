@@ -103,6 +103,9 @@ class DashboardController extends Controller
                 'pending_total' => Order::where('status', 'pending')->count(),
                 'pending_list'  => $pendingList,
             ],
+            // Grafik: omzet 6 bulan terakhir dan peringkat sales bulan ini.
+            'revenue_trend'     => $this->revenueTrend(),
+            'sales_performance' => $this->salesPerformance(),
             'visits' => [
                 'today'        => $this->visitStats(
                     $visits->filter(fn($v) => $v->visit_date->toDateString() === $today),
@@ -194,6 +197,61 @@ class DashboardController extends Controller
             'inactive_customers' => $inactive,
             'inactive_days'      => self::INACTIVE_DAYS,
         ];
+    }
+
+    // ───────────── Grafik ─────────────
+
+    /** Omzet order accepted per bulan, N bulan terakhir (termasuk bulan ini), terlama dulu. */
+    private function revenueTrend(int $months = 6): array
+    {
+        $points = [];
+
+        for ($i = $months - 1; $i >= 0; $i--) {
+            $month = now()->startOfMonth()->subMonths($i);
+
+            $row = DB::table('order_items')
+                ->join('orders', 'orders.id', '=', 'order_items.order_id')
+                ->whereNull('orders.deleted_at')
+                ->where('orders.status', 'accepted')
+                ->whereMonth('orders.created_at', $month->month)
+                ->whereYear('orders.created_at', $month->year)
+                ->selectRaw('COALESCE(SUM(order_items.unit_price * order_items.quantity), 0) as revenue, COUNT(DISTINCT orders.id) as orders')
+                ->first();
+
+            $points[] = [
+                'month'   => $month->format('Y-m'),
+                'revenue' => (int) $row->revenue,
+                'orders'  => (int) $row->orders,
+            ];
+        }
+
+        return $points;
+    }
+
+    /** Peringkat sales bulan ini: omzet, jumlah barang, dan jumlah order accepted. */
+    private function salesPerformance(int $limit = 10): array
+    {
+        return DB::table('order_items')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->join('users', 'users.id', '=', 'orders.sales_id')
+            ->whereNull('orders.deleted_at')
+            ->where('orders.status', 'accepted')
+            ->whereMonth('orders.created_at', now()->month)
+            ->whereYear('orders.created_at', now()->year)
+            ->groupBy('users.id', 'users.name')
+            ->selectRaw('users.id as id, users.name as name, SUM(order_items.unit_price * order_items.quantity) as revenue, SUM(order_items.quantity) as quantity, COUNT(DISTINCT orders.id) as orders')
+            ->orderByDesc('revenue')
+            ->limit($limit)
+            ->get()
+            ->map(fn($r) => [
+                'id'       => (int) $r->id,
+                'name'     => $r->name,
+                'revenue'  => (int) $r->revenue,
+                'quantity' => (int) $r->quantity,
+                'orders'   => (int) $r->orders,
+            ])
+            ->values()
+            ->all();
     }
 
     // ───────────── Helper ─────────────
