@@ -24,7 +24,7 @@ class DashboardController extends Controller
     private const INACTIVE_DAYS = 30;
 
     // GET /dashboard  (isi berbeda per role; periode = bulan berjalan)
-    public function index(Request $request)
+    public function __invoke(Request $request)
     {
         $user = $request->user();
         $from = now()->startOfMonth();
@@ -55,12 +55,12 @@ class DashboardController extends Controller
 
         // Sales dengan kunjungan terlewat terbanyak bulan ini.
         $behind = $visits
-            ->filter(fn($v) => $v->status === Visit::SCHEDULED && $v->visit_date->toDateString() < $today)
+            ->filter(fn ($v) => $v->status === Visit::SCHEDULED && $v->visit_date->toDateString() < $today)
             ->groupBy('sales_id')
             ->map->count()
             ->sortDesc()
             ->take(5)
-            ->map(fn($count, $salesId) => [
+            ->map(fn ($count, $salesId) => [
                 'id'      => (int) $salesId,
                 'name'    => $salesNames[$salesId] ?? '-',
                 'overdue' => $count,
@@ -72,7 +72,7 @@ class DashboardController extends Controller
             ->oldest()
             ->limit(5)
             ->get()
-            ->map(fn(Order $o) => [
+            ->map(fn (Order $o) => [
                 'id'         => $o->id,
                 'customer'   => $o->customer?->name ?? '-',
                 'sales'      => $o->sales?->name ?? '-',
@@ -82,15 +82,15 @@ class DashboardController extends Controller
             ->values();
 
         // Produk aktif yang tidak punya batch valid (qty > 0 dan belum expired).
-        $hasValidBatch = fn($q) => $q->select(DB::raw(1))
+        $hasValidBatch = fn ($q) => $q->select(DB::raw(1))
             ->from('product_batches')
             ->whereColumn('product_batches.product_id', 'products.id')
             ->where('product_batches.quantity', '>', 0)
-            ->where(fn($w) => $w->whereNull('product_batches.expiry_date')
+            ->where(fn ($w) => $w->whereNull('product_batches.expiry_date')
                 ->orWhere('product_batches.expiry_date', '>=', today()));
 
         $outOfStock = Product::query()
-            ->when(Schema::hasColumn('products', 'is_active'), fn($q) => $q->where('is_active', true))
+            ->when(Schema::hasColumn('products', 'is_active'), fn ($q) => $q->where('is_active', true))
             ->whereNotExists($hasValidBatch)
             ->count();
 
@@ -108,7 +108,7 @@ class DashboardController extends Controller
             'sales_performance' => $this->salesPerformance(),
             'visits' => [
                 'today'        => $this->visitStats(
-                    $visits->filter(fn($v) => $v->visit_date->toDateString() === $today),
+                    $visits->filter(fn ($v) => $v->visit_date->toDateString() === $today),
                     $today
                 ),
                 'month'        => $this->visitStats($visits, $today),
@@ -141,7 +141,7 @@ class DashboardController extends Controller
             ->get();
 
         $todayVisits = $visits
-            ->filter(fn($v) => $v->visit_date->toDateString() === $today)
+            ->filter(fn ($v) => $v->visit_date->toDateString() === $today)
             ->values();
 
         // Order terakhir (pending/accepted) per customer, hanya milik sales ini.
@@ -165,11 +165,11 @@ class DashboardController extends Controller
                     'last'    => $last ? Carbon::parse($last) : null,
                 ];
             })
-            ->filter(fn($c) => $c['last'] === null || $c['last']->lt($threshold))
+            ->filter(fn ($c) => $c['last'] === null || $c['last']->lt($threshold))
             // Yang belum pernah order di depan, lalu yang paling lama tidak order.
-            ->sortBy(fn($c) => $c['last']?->timestamp ?? 0)
+            ->sortBy(fn ($c) => $c['last']?->timestamp ?? 0)
             ->take(5)
-            ->map(fn($c) => [
+            ->map(fn ($c) => [
                 'id'            => $c['id'],
                 'name'          => $c['name'],
                 'address'       => $c['address'],
@@ -184,7 +184,7 @@ class DashboardController extends Controller
                 'today' => $this->visitStats($todayVisits, $today),
                 'month' => $this->visitStats($visits, $today),
             ],
-            'today_visits' => $todayVisits->map(fn($v) => [
+            'today_visits' => $todayVisits->map(fn ($v) => [
                 'id'       => $v->id,
                 'status'   => $v->status,
                 'customer' => [
@@ -194,6 +194,10 @@ class DashboardController extends Controller
                 ],
             ])->values(),
             'orders'             => $this->orderStats($user),
+            // Grafik & peringkat khusus sales ini.
+            'revenue_trend'      => $this->revenueTrend(6, $user->id),
+            'customer_sales'     => $this->customerSales($user),
+            'ranking'            => $this->ranking($user),
             'inactive_customers' => $inactive,
             'inactive_days'      => self::INACTIVE_DAYS,
         ];
@@ -202,7 +206,7 @@ class DashboardController extends Controller
     // ───────────── Grafik ─────────────
 
     /** Omzet order accepted per bulan, N bulan terakhir (termasuk bulan ini), terlama dulu. */
-    private function revenueTrend(int $months = 6): array
+    private function revenueTrend(int $months = 6, ?int $salesId = null): array
     {
         $points = [];
 
@@ -215,6 +219,7 @@ class DashboardController extends Controller
                 ->where('orders.status', 'accepted')
                 ->whereMonth('orders.created_at', $month->month)
                 ->whereYear('orders.created_at', $month->year)
+                ->when($salesId, fn ($q) => $q->where('orders.sales_id', $salesId))
                 ->selectRaw('COALESCE(SUM(order_items.unit_price * order_items.quantity), 0) as revenue, COUNT(DISTINCT orders.id) as orders')
                 ->first();
 
@@ -243,7 +248,7 @@ class DashboardController extends Controller
             ->orderByDesc('revenue')
             ->limit($limit)
             ->get()
-            ->map(fn($r) => [
+            ->map(fn ($r) => [
                 'id'       => (int) $r->id,
                 'name'     => $r->name,
                 'revenue'  => (int) $r->revenue,
@@ -252,6 +257,97 @@ class DashboardController extends Controller
             ])
             ->values()
             ->all();
+    }
+
+    // ───────────── Khusus sales ─────────────
+
+    /** Customer dengan penjualan terbesar bulan ini, hanya dari order milik sales ini. */
+    private function customerSales(User $user, int $limit = 5): array
+    {
+        return DB::table('order_items')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->join('customers', 'customers.id', '=', 'orders.customer_id')
+            ->whereNull('orders.deleted_at')
+            ->where('orders.status', 'accepted')
+            ->where('orders.sales_id', $user->id)
+            ->whereMonth('orders.created_at', now()->month)
+            ->whereYear('orders.created_at', now()->year)
+            ->groupBy('customers.id', 'customers.name')
+            ->selectRaw('customers.id as id, customers.name as name, SUM(order_items.unit_price * order_items.quantity) as revenue, SUM(order_items.quantity) as quantity, COUNT(DISTINCT orders.id) as orders')
+            ->orderByDesc('revenue')
+            ->limit($limit)
+            ->get()
+            ->map(fn ($r) => [
+                'id'       => (int) $r->id,
+                'name'     => $r->name,
+                'revenue'  => (int) $r->revenue,
+                'quantity' => (int) $r->quantity,
+                'orders'   => (int) $r->orders,
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Posisi sales ini di antara semua sales aktif bulan ini.
+     * Skor = 60% omzet + 40% kunjungan selesai, masing-masing dibanding yang
+     * tertinggi. Hanya posisi sales ini yang dikirim, bukan data sales lain.
+     */
+    private function ranking(User $user): array
+    {
+        $from = now()->startOfMonth()->toDateString();
+        $to   = now()->endOfMonth()->toDateString();
+
+        $salesIds = User::where('role', 'sales')->where('is_active', true)->pluck('id');
+        if (! $salesIds->contains($user->id)) {
+            $salesIds->push($user->id);
+        }
+
+        $revenue = DB::table('order_items')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->whereNull('orders.deleted_at')
+            ->where('orders.status', 'accepted')
+            ->whereMonth('orders.created_at', now()->month)
+            ->whereYear('orders.created_at', now()->year)
+            ->groupBy('orders.sales_id')
+            ->selectRaw('orders.sales_id as sales_id, SUM(order_items.unit_price * order_items.quantity) as revenue')
+            ->pluck('revenue', 'sales_id');
+
+        $visits = Visit::whereBetween('visit_date', [$from, $to])
+            ->where('status', Visit::VISITED)
+            ->selectRaw('sales_id, COUNT(*) as c')
+            ->groupBy('sales_id')
+            ->pluck('c', 'sales_id');
+
+        $rows = $salesIds->map(fn ($id) => [
+            'id'      => $id,
+            'revenue' => (int) ($revenue[$id] ?? 0),
+            'visits'  => (int) ($visits[$id] ?? 0),
+        ]);
+
+        $maxRevenue = (int) $rows->max('revenue');
+        $maxVisits  = (int) $rows->max('visits');
+
+        $scored = $rows->map(fn ($r) => $r + [
+            'score' => round(
+                ($maxRevenue > 0 ? $r['revenue'] / $maxRevenue : 0) * 60
+                + ($maxVisits > 0 ? $r['visits'] / $maxVisits : 0) * 40,
+                1
+            ),
+        ]);
+
+        $mine = $scored->firstWhere('id', $user->id);
+        $rank = fn (string $key) => 1 + $scored->filter(fn ($r) => $r[$key] > $mine[$key])->count();
+
+        return [
+            'total'        => $scored->count(),
+            'score'        => $mine['score'],
+            'active'       => $mine['revenue'] > 0 || $mine['visits'] > 0,
+            'overall_rank' => $rank('score'),
+            'revenue'      => ['rank' => $rank('revenue'), 'value' => $mine['revenue'], 'top' => $maxRevenue],
+            'visits'       => ['rank' => $rank('visits'), 'value' => $mine['visits'], 'top' => $maxVisits],
+            'weights'      => ['revenue' => 60, 'visits' => 40],
+        ];
     }
 
     // ───────────── Helper ─────────────
@@ -271,7 +367,7 @@ class DashboardController extends Controller
             ->where('orders.status', 'accepted')
             ->whereMonth('orders.created_at', now()->month)
             ->whereYear('orders.created_at', now()->year)
-            ->when($user->role === 'sales', fn($q) => $q->where('orders.sales_id', $user->id))
+            ->when($user->role === 'sales', fn ($q) => $q->where('orders.sales_id', $user->id))
             ->sum(DB::raw('order_items.unit_price * order_items.quantity'));
 
         $pending  = (int) ($byStatus['pending'] ?? 0);
@@ -290,14 +386,14 @@ class DashboardController extends Controller
     /** pending = terjadwal hari ini/ke depan; overdue = terjadwal tapi tanggalnya lewat. */
     private function visitStats(Collection $visits, string $today): array
     {
-        $upcoming = fn($v) => $v->visit_date->toDateString() >= $today;
+        $upcoming = fn ($v) => $v->visit_date->toDateString() >= $today;
 
         return [
             'total'   => $visits->count(),
             'done'    => $visits->where('status', Visit::VISITED)->count(),
             'missed'  => $visits->where('status', Visit::NOT_VISITED)->count(),
-            'pending' => $visits->filter(fn($v) => $v->status === Visit::SCHEDULED && $upcoming($v))->count(),
-            'overdue' => $visits->filter(fn($v) => $v->status === Visit::SCHEDULED && ! $upcoming($v))->count(),
+            'pending' => $visits->filter(fn ($v) => $v->status === Visit::SCHEDULED && $upcoming($v))->count(),
+            'overdue' => $visits->filter(fn ($v) => $v->status === Visit::SCHEDULED && ! $upcoming($v))->count(),
         ];
     }
 }
