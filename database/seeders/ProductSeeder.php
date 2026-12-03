@@ -20,7 +20,7 @@ class ProductSeeder extends Seeder
             return [
                 'sku' => $r['sku'], 'name' => $r['name'],
                 'brand' => $r['brand'] ?: null, 'category' => $r['category'] ?: null,
-                'unit' => $r['unit'] ?: 'pcs', 'price' => (int) $r['price'],
+                'unit' => 'box', 'price' => (int) $r['price'],
                 'photo_path' => $r['photo_path'] ?: null, 'is_active' => (bool) (int) $r['is_active'],
                 'created_at' => $now, 'updated_at' => $now,
             ];
