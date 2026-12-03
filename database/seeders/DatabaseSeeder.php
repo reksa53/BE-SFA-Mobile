@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
+
 // Catatan: jangan pakai trait WithoutModelEvents di sini. Kode customer
 // (CUST-XXXXX) dibuat lewat event model, jadi event harus tetap aktif.
 class DatabaseSeeder extends Seeder
@@ -30,6 +31,7 @@ class DatabaseSeeder extends Seeder
             CustomerSeeder::class,
             ProductSeeder::class,
             ProductBatchSeeder::class,
+            OrderSeeder::class,
         ]);
     }
 }

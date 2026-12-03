@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Carbon\CarbonInterface;
 
 class Order extends Model
 {
@@ -69,9 +70,11 @@ class Order extends Model
     }
 
     /** @throws InsufficientStockException */
-    public function accept(User $manager): void
+    public function accept(User $manager, ?CarbonInterface $at = null): void
     {
-        DB::transaction(function () use ($manager) {
+        $at ??= now();
+
+        DB::transaction(function () use ($manager, $at) {
             $order = static::with('items')->lockForUpdate()->findOrFail($this->id);
             abort_unless($order->status === 'pending', 409, 'Order sudah diproses');
 
@@ -80,10 +83,10 @@ class Order extends Model
             }
 
             $order->update([
-                'status'      => 'accepted',
-                'order_number' => InvoiceNumber::generate(),
-                'reviewed_by' => $manager->id,
-                'reviewed_at' => now(),
+                'status'       => 'accepted',
+                'order_number' => InvoiceNumber::generate($at),
+                'reviewed_by'  => $manager->id,
+                'reviewed_at'  => $at,
             ]);
 
             $this->setRawAttributes($order->getAttributes());
