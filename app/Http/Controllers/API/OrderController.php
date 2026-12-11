@@ -11,6 +11,7 @@ use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Requests\UpdateOrderRequest;
 
 class OrderController extends Controller
 {
@@ -71,6 +72,40 @@ class OrderController extends Controller
 
         return (new OrderResource($order->load(['customer:id,name', 'sales:id,name', 'items'])))
             ->response()->setStatusCode(201);
+    }
+
+        public function update(UpdateOrderRequest $request, Order $order)
+    {
+        abort_unless($order->sales_id === $request->user()->id, 403);
+
+        DB::transaction(function () use ($request, $order) {
+            // accept() juga mengunci baris ini, jadi edit dan accept tidak bisa jalan bersamaan
+            $locked = Order::lockForUpdate()->findOrFail($order->id);
+            abort_unless($locked->status === 'pending', 409, 'Order sudah diproses, tidak bisa diubah');
+
+            $rows     = collect($request->validated('items'))->keyBy('product_id');
+            $existing = $locked->items()->get()->keyBy('product_id');
+
+            $locked->items()->whereNotIn('product_id', $rows->keys()->all())->delete();
+
+            foreach ($rows as $productId => $row) {
+                if ($item = $existing->get($productId)) {
+                    $item->update(['quantity' => $row['quantity']]); // harga lama tetap
+                    continue;
+                }
+                $product = Product::findOrFail($productId);
+                $locked->items()->create([
+                    'product_id'   => $product->id,
+                    'product_name' => $product->name,
+                    'unit_price'   => $product->price,
+                    'quantity'     => $row['quantity'],
+                ]);
+            }
+
+            $locked->touch();
+        });
+
+        return new OrderResource($order->refresh()->load(['customer:id,name', 'sales:id,name', 'items']));
     }
 
     public function accept(Request $request, Order $order)
